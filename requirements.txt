@@ -1,0 +1,4 @@
+ultralytics>=8.3,<9
+opencv-python>=4.8,<5
+matplotlib>=3.7,<4
+PyYAML>=6,<7
