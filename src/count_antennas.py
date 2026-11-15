@@ -1,5 +1,5 @@
 
-"""Détection et comptage automatique des antennes télécoms."""
+"""Détection et comptage automatique des antennes télécoms avec YOLOv8."""
 
 import argparse
 import csv
@@ -8,83 +8,168 @@ from pathlib import Path
 
 from ultralytics import YOLO
 
+
+# Classes du dataset
 NOMS = {
     0: "panneau_sectoriel",
     1: "parabole_fh",
     2: "antenne_omnidirectionnelle"
 }
 
-# Seuils provisoires issus du premier essai
-SEUILS = {0: 0.35, 1: 0.35, 2: 0.15}
+# Seuils de confiance provisoires par classe
+SEUILS = {
+    0: 0.35,
+    1: 0.35,
+    2: 0.15
+}
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--model", required=True)
-    parser.add_argument("--source", required=True)
-    parser.add_argument("--output", required=True)
+    # Arguments du programme
+    parser = argparse.ArgumentParser(
+        description="Détection et comptage des antennes avec YOLOv8"
+    )
+
+    parser.add_argument(
+        "--model",
+        required=True,
+        help="Chemin du modèle entraîné (best.pt)"
+    )
+
+    parser.add_argument(
+        "--source",
+        required=True,
+        help="Chemin d'une image ou d'un dossier d'images"
+    )
+
+    parser.add_argument(
+        "--output",
+        required=True,
+        help="Chemin du fichier CSV de sortie"
+    )
+
+    parser.add_argument(
+        "--imgsz",
+        type=int,
+        default=960,
+        help="Résolution utilisée pour la détection (défaut : 960)"
+    )
+
     args = parser.parse_args()
 
+    # Charger le modèle
     modele = YOLO(args.model)
     source = Path(args.source)
 
     extensions = {".jpg", ".jpeg", ".png"}
 
+    # Récupérer les images
     if source.is_dir():
         images = sorted(
-            p for p in source.iterdir()
-            if p.suffix.lower() in extensions
+            fichier
+            for fichier in source.iterdir()
+            if fichier.suffix.lower() in extensions
         )
+
     elif source.is_file():
+        if source.suffix.lower() not in extensions:
+            raise ValueError("Format d'image non pris en charge.")
         images = [source]
+
     else:
-        raise FileNotFoundError(source)
+        raise FileNotFoundError(
+            f"Source introuvable : {source}"
+        )
 
     if not images:
         raise ValueError("Aucune image trouvée.")
 
     resultats = []
 
+    # Analyser chaque image
     for image in images:
+
         prediction = modele.predict(
             source=str(image),
-            conf=0.15,
-            imgsz=640,
+            conf=min(SEUILS.values()),
+            imgsz=args.imgsz,
             verbose=False
         )[0]
 
         compte = Counter()
 
+        # Filtrer les détections par classe
         for boite in prediction.boxes:
+
             classe = int(boite.cls.item())
             confiance = float(boite.conf.item())
 
-            if classe in SEUILS and confiance >= SEUILS[classe]:
+            if (
+                classe in SEUILS
+                and confiance >= SEUILS[classe]
+            ):
                 compte[classe] += 1
 
+        # Préparer les résultats
         ligne = {"image": image.name}
 
         for classe, nom in NOMS.items():
             ligne[nom] = compte[classe]
 
         ligne["total"] = sum(compte.values())
+
         resultats.append(ligne)
 
-    # Enregistrer les résultats
-    sortie = Path(args.output)
-    sortie.parent.mkdir(parents=True, exist_ok=True)
+        print(
+            f"{image.name} : "
+            f"{ligne['total']} antenne(s) détectée(s)"
+        )
 
-    with open(sortie, "w", newline="", encoding="utf-8") as f:
-        colonnes = ["image", *NOMS.values(), "total"]
-        writer = csv.DictWriter(f, fieldnames=colonnes)
+    # Créer le fichier CSV
+    sortie = Path(args.output)
+    sortie.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    colonnes = [
+        "image",
+        *NOMS.values(),
+        "total"
+    ]
+
+    with open(
+        sortie,
+        "w",
+        newline="",
+        encoding="utf-8"
+    ) as fichier:
+
+        writer = csv.DictWriter(
+            fichier,
+            fieldnames=colonnes
+        )
+
         writer.writeheader()
         writer.writerows(resultats)
 
+    # Résumé global
+    print("\n=== RÉSULTATS DU COMPTAGE ===")
     print("Images analysées :", len(resultats))
-    print("Résultats enregistrés :", sortie)
 
     for nom in NOMS.values():
-        print(nom, ":", sum(r[nom] for r in resultats))
+        total = sum(
+            ligne[nom]
+            for ligne in resultats
+        )
+        print(f"{nom} : {total}")
+
+    print(
+        "Total des détections :",
+        sum(ligne["total"] for ligne in resultats)
+    )
+
+    print("\nFichier CSV enregistré :", sortie)
 
 
 if __name__ == "__main__":
