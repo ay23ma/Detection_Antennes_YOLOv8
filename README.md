@@ -1,4 +1,17 @@
-# Détection et classification automatiques des antennes de télécommunications
+# Détection et classification des antennes — YOLOv8 V9
+
+## 🚀 Démonstration facile (sans Google Drive)
+
+**Pour tester le projet, il n'est pas nécessaire d'entraîner les modèles ni de télécharger le dataset.**
+
+1. Ouvrir le [notebook de démonstration](https://github.com/ay23ma/Detection_Antennes_YOLOv8/blob/finalisation-v9-demo-comparaison/notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb) dans Google Colab (via le bouton *Open in Colab* s'il est proposé, ou en important le fichier `.ipynb`).
+2. Cliquer sur **Exécution → Tout exécuter**. Le notebook récupère automatiquement `yolov8n_best.pt` et `yolov8s_best.pt` depuis ce dépôt GitHub, sans accès à Google Drive.
+3. Sélectionner une ou plusieurs photographies d'antennes quand Colab le demande. Les détections, le comptage des trois classes, le CSV et un ZIP téléchargeable sont produits automatiquement.
+
+**Remarque :** les tableaux d'évaluation et graphiques sont dans `results/`. Pour recalculer la précision, le rappel et le mAP sur les 100 images TEST, il faut également les images et annotations du jeu de test, non publiées dans ce dépôt.
+
+---
+
 
 Mini-projet de Vision par Ordinateur — Sujet 3.  
 **Auteur : Aymane ESSAADANI**  
