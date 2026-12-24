@@ -1,63 +1,56 @@
-# Provenance des images et protocole d'annotation — dataset V9
+# Dataset et annotation des antennes
 
-## 1. Présentation du dataset
+## Origine des images
 
-Ce projet porte sur la détection et le comptage de trois types d'antennes de télécommunications au moyen de YOLOv8n et YOLOv8s.
+Les photographies utilisées pour ce projet proviennent de prises de vue au téléphone et d'images recherchées sur Internet, notamment avec Google Images. Les images ont été rassemblées et annotées dans **Roboflow**.
 
-| Partition | Images | Panneaux sectoriels | Paraboles FH | Antennes OMNI |
-|---|---:|---:|---:|---:|
-| TRAIN | 577 | 2 775 | 1 175 | 620 |
-| VALID | 100 | 385 | 228 | 78 |
-| TEST | 100 | 416 | 212 | 77 |
-| **Total** | **777** | **3 576** | **1 615** | **775** |
+Les sources originales des photos trouvées sur Internet et leurs conditions d'utilisation doivent être vérifiées avant toute redistribution. Google Images est un moteur de recherche et non une licence d'utilisation.
 
-## 2. Origine des images
+Des images synthétiques ont également servi à enrichir les données pendant le développement. Leur proportion dans la version finale V9 n'a pas été établie avec précision et ne peut donc pas être chiffrée ici.
 
-Le jeu de données a été constitué et enrichi à partir de plusieurs catégories d'images :
+## Annotation manuelle dans Roboflow
 
-- **Images recherchées sur Internet** : photographies d'antennes trouvées à l'aide de Google Images. Google Images sert de moteur de recherche, et **non de source de licence** ; les sites d'origine et leurs conditions d'utilisation doivent être documentés avant toute redistribution.
-- **Photographies prises avec un téléphone** : images de pylônes et d'antennes acquises par prise de vue. La propriété et l'autorisation de partage de chaque image doivent être vérifiées.
-- **Roboflow** : plateforme utilisée pour organiser et annoter des images et préparer des données au format YOLO. L'utilisation de Roboflow pour annoter une image ne change pas la licence de sa source originale.
-- **Enrichissements synthétiques au cours du développement** : des images synthétiques ont aussi été utilisées lors des itérations de constitution du dataset. Leur nombre et leur part exacte dans la version V9 finale ne sont pas établis dans ce document et doivent être vérifiés avant toute affirmation chiffrée.
+Le repérage des antennes a été réalisé manuellement sur les photographies.
 
-Les liens vers les sources originales et licences individuelles n'ont pas encore été inventoriés ; la provenance détaillée **reste à compléter**. Le dataset complet n'est donc pas distribué publiquement dans le dépôt.
+Pour chaque antenne identifiable, un **rectangle de délimitation** (bounding box) a été tracé dans Roboflow. Le rectangle indique la position de l'antenne dans l'image ; il ne signifie pas que la photo a été découpée. Chaque rectangle a reçu l'une des trois classes :
 
-## 3. Annotation des antennes
+| ID | Classe |
+|---|---|
+| 0 | `panneau_sectoriel` |
+| 1 | `parabole_fh` |
+| 2 | `antenne_omnidirectionnelle` |
 
-Les images ont été annotées dans Roboflow, puis préparées au format attendu par YOLO.
+Les antennes proches sont annotées séparément, même lorsque les rectangles se chevauchent. Les antennes OMNI fines ou éloignées demandent une attention particulière afin de les distinguer des mâts et des paratonnerres.
 
-**Classes :**
-- `0` : `panneau_sectoriel`
-- `1` : `parabole_fh`
-- `2` : `antenne_omnidirectionnelle`
-
-Chaque ligne d'un fichier `.txt` YOLO contient :
+Après l'annotation, Roboflow a permis d'exporter les données au format **YOLO**. Chaque image possède un fichier `.txt` contenant une ligne pour chaque antenne :
 
 ```text
 id_classe x_centre y_centre largeur hauteur
 ```
 
-Les quatre coordonnées de la boîte sont normalisées entre 0 et 1. Un cadre est prévu par antenne identifiable ; plusieurs antennes proches peuvent avoir des cadres qui se chevauchent. Une attention particulière est apportée aux OMNI fines ou éloignées afin de ne pas les confondre avec un mât, un support tubulaire ou un paratonnerre.
+Les quatre coordonnées sont normalisées entre 0 et 1. Ce format permet d'utiliser les images pour l'entraînement, la validation et le test.
 
-## 4. Préparation et vérification
+## Répartition du dataset V9
 
-Le dataset final V9 comporte trois partitions : TRAIN, VALID et TEST. Les vérifications réalisées comprennent la correspondance entre noms de fichiers image et annotation, la vérification des identifiants des trois classes, ainsi que le comptage des objets annotés par partition.
+| Partie | Images | Panneaux | Paraboles FH | OMNI |
+|---|---:|---:|---:|---:|
+| Train | 577 | 2 775 | 1 175 | 620 |
+| Valid | 100 | 385 | 228 | 78 |
+| Test | 100 | 416 | 212 | 77 |
+| **Total** | **777** | **3 576** | **1 615** | **775** |
 
-Des opérations d'augmentation visuelle ont été étudiées pour varier les conditions d'apparence des antennes (éclairage, arrière-plan, échelle et distance apparente). Les hyperparamètres précis de chaque opération doivent être vérifiés dans les journaux d'entraînement avant d'en faire une description exhaustive. Une transformation d'image ne garantit pas la reproduction physique d'un contre-jour réel.
+Chaque partition contient deux dossiers : `images/` et `labels/`. La version V9 a été vérifiée en contrôlant la correspondance des fichiers et le nombre d'annotations par classe.
 
-## 5. Évaluation et limites
+## Évaluation
 
-Les mesures quantitatives ont été obtenues sur les **100 images de TEST annotées**. Les images externes non annotées utilisées pour la démonstration permettent de visualiser la détection et le comptage, mais pas de calculer la précision ou le mAP sans annotations de référence.
+Les résultats de précision, de rappel et de mAP ont été calculés sur les **100 images annotées du dossier test**.
 
-Le rappel des antennes OMNI reste faible (autour de 34 %). Des images d'un même site ou de sites très similaires peuvent apparaître dans plusieurs partitions ; cela peut rendre l'estimation de généralisation optimiste.
+Les photographies externes utilisées dans le notebook de démonstration servent à observer les prédictions et le comptage. Sans annotations de référence, elles ne permettent pas de calculer les mêmes indicateurs.
 
-## 6. Redistribution et points à compléter
+La détection des petites antennes OMNI reste difficile, avec un rappel voisin de 34 %. Certaines images peuvent aussi représenter des sites similaires entre plusieurs partitions, ce qui limite la mesure de généralisation à des sites entièrement nouveaux.
 
-Avant de publier des images ou de partager l'archive `TEST_V9.zip` par un lien public, il faut :
+## Accès aux données
 
-1. Identifier, pour les photographies trouvées sur Internet, la page d'origine et les droits de réutilisation.
-2. Confirmer l'autorisation de redistribution des photographies prises au téléphone.
-3. Identifier la provenance des données synthétiques qui seraient présentes dans V9 finale.
-4. Conserver une trace des éventuelles restrictions de publication et du protocole d'annotation.
+Le [dataset V9 complet](https://drive.google.com/file/d/1A3Grm9tvxHZXyWI3GbYCkI4GU7Q_KAvO/view?usp=drivesdk) et le [dataset TEST](https://drive.google.com/file/d/1VouN0h4ofD8y6C9eCK4eCOrRGywCxSrh/view?usp=drivesdk) sont conservés sur Google Drive avec un accès limité.
 
-**À ce stade, seuls les modèles entraînés, les résultats agrégés et le code sont publiés ; les photographies du dataset ne sont pas incluses dans ce dépôt.**
+Les images ne sont pas publiées dans ce dépôt GitHub. Leur partage doit respecter les autorisations des sources originales.
