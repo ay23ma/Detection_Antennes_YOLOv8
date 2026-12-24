@@ -22,7 +22,7 @@ Le notebook de démonstration permet de tester les deux modèles directement dan
 
 1. Cliquer sur **Ouvrir dans Colab** ci-dessus.
 2. Choisir **Exécution → Tout exécuter**.
-3. Choisir les images de démonstration dans `examples/images/` en indiquant leurs numéros (ex. `1,3,5`), ou saisir `tous`. Pour importer des photos personnelles, choisir `SOURCE_IMAGES = "pc"` dans l'étape 3.
+3. Dans le menu affiché, saisir `1` pour tester les photos GitHub ou `2` pour importer des photos du PC. Avec les photos GitHub, saisir les numéros souhaités (ex. `1,3,5`) ou `tous`.
 
 Le notebook affiche les détections des deux modèles, compte les antennes de chaque classe et enregistre les résultats dans un fichier CSV ainsi que des images annotées. Les poids entraînés sont récupérés directement depuis ce dépôt. **Aucun réentraînement ni accès à Google Drive n'est nécessaire pour la démonstration.**
 
