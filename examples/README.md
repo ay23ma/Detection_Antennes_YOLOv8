@@ -15,4 +15,4 @@ Les images présentent des panneaux sectoriels, des paraboles FH et des antennes
    - **2 — Images depuis le PC**  
      Sélectionner une ou plusieurs photos directement sur l’ordinateur.
 
-Ces images permettent de voir les antennes détectées par le modèle. Comme elles ne sont pas annotées, on ne peut pas les utiliser pour calculer la précision ou la mAP. La redistribution de photographies doit respecter les droits de leurs auteurs.
+Ces images permettent de voir les antennes détectées par le modèle. Comme elles ne sont pas annotées, on ne peut pas les utiliser pour calculer la précision ou la mAP.
