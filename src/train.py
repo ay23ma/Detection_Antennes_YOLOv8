@@ -1,9 +1,3 @@
-"""
-Projet : Détection et classification des antennes de télécommunications
-Fichier : train.py
-Description : Entraînement du modèle YOLOv8.
-"""
-
 """Entraînement de YOLOv8 pour la détection d'antennes télécoms."""
 
 import argparse
@@ -15,7 +9,7 @@ from ultralytics import YOLO
 def train_model(data_yaml: str, epochs: int, imgsz: int, batch: int):
     """Effectuer le fine-tuning d'un modèle YOLOv8 pré-entraîné."""
 
-    # Vérifier l'existence du fichier de configuration du dataset.
+    # Vérification du fichier de configuration.
     dataset_path = Path(data_yaml).expanduser().resolve()
 
     if not dataset_path.is_file():
@@ -23,7 +17,7 @@ def train_model(data_yaml: str, epochs: int, imgsz: int, batch: int):
             f"Fichier de configuration introuvable : {dataset_path}"
         )
 
-    # Charger les poids pré-entraînés de YOLOv8 Nano.
+    # Chargement du modèle pré-entraîné.
     model = YOLO("yolov8n.pt")
 
     # Entraîner le modèle sur les trois classes d'antennes.
