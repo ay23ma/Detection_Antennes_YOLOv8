@@ -6,7 +6,7 @@ Les images présentent des panneaux sectoriels, des paraboles FH et des antennes
 
 ## Utilisation
 
-1. Ouvrir le [notebook 04 dans Colab](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/carnets/04_Demonstration_Antennes_YOLOv8_V9.ipynb).
+1. Ouvrir le [notebook 04 dans Colab](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb).
 2. Cliquer sur **Exécution → Tout exécuter**.
 3. À l’étape 3 du notebook, choisir la source des images à tester en saisissant `1` ou `2`.
 
