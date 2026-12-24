@@ -16,9 +16,11 @@ Deux modèles, **YOLOv8n** et **YOLOv8s**, ont été entraînés sur le même da
 
 ## Démonstration
 
-Le [notebook de démonstration](notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb) permet de tester les deux modèles dans Google Colab.
+Le notebook de démonstration permet de tester les deux modèles directement dans Google Colab, sans téléchargement préalable.
 
-1. Télécharger le notebook `.ipynb` et l'ouvrir dans Colab.
+[![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb)
+
+1. Cliquer sur **Ouvrir dans Colab** ci-dessus.
 2. Choisir **Exécution → Tout exécuter**.
 3. Importer une ou plusieurs photos d'antennes.
 
@@ -82,10 +84,12 @@ Les tableaux et graphiques complets sont disponibles dans le dossier [`results/`
 
 Les quatre notebooks sont :
 
-1. [Entraînement YOLOv8s](notebooks/01_Entrainement_YOLOv8s.ipynb)
-2. [Entraînement YOLOv8n](notebooks/02_Entrainement_YOLOv8n_V9.ipynb)
-3. [Comparaison YOLOv8n / YOLOv8s](notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb)
-4. [Démonstration et comptage](notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb)
+| Notebook | Ouvrir dans Colab |
+|---|---|
+| [01 — Entraînement YOLOv8s](notebooks/01_Entrainement_YOLOv8s.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/01_Entrainement_YOLOv8s.ipynb) |
+| [02 — Entraînement YOLOv8n](notebooks/02_Entrainement_YOLOv8n_V9.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/02_Entrainement_YOLOv8n_V9.ipynb) |
+| [03 — Comparaison YOLOv8n / YOLOv8s](notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb) |
+| [04 — Démonstration et comptage](notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb) |
 
 Les notebooks 01 et 02 présentent les paramètres d'entraînement retrouvés dans les checkpoints. Par défaut, ils vérifient les modèles déjà entraînés, sans lancer de nouveau calcul. La reproduction d'un entraînement nécessite le dataset complet et l'activation explicite de cette option.
 
