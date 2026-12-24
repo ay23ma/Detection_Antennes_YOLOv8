@@ -4,10 +4,6 @@
 
 Les photographies utilisées pour ce projet proviennent de prises de vue au téléphone et d'images recherchées sur Internet, notamment avec Google Images. Les images ont été rassemblées et annotées dans **Roboflow**.
 
-Les sources originales des photos trouvées sur Internet et leurs conditions d'utilisation doivent être vérifiées avant toute redistribution. Google Images est un moteur de recherche et non une licence d'utilisation.
-
-Des images synthétiques ont également servi à enrichir les données pendant le développement. Leur proportion dans la version finale V9 n'a pas été établie avec précision et ne peut donc pas être chiffrée ici.
-
 ## Annotation manuelle dans Roboflow
 
 Le repérage des antennes a été réalisé manuellement sur les photographies.
@@ -39,7 +35,7 @@ Les quatre coordonnées sont normalisées entre 0 et 1. Ce format permet d'utili
 | Test | 100 | 416 | 212 | 77 |
 | **Total** | **777** | **3 576** | **1 615** | **775** |
 
-Chaque partition contient deux dossiers : `images/` et `labels/`. La version V9 a été vérifiée en contrôlant la correspondance des fichiers et le nombre d'annotations par classe.
+Chaque partie du dataset contient un dossier `images/` pour les images et un dossier `labels/` pour les annotations.
 
 ## Évaluation
 
@@ -53,4 +49,3 @@ La détection des petites antennes OMNI reste difficile, avec un rappel voisin d
 
 Le [dataset V9 complet](https://drive.google.com/file/d/1A3Grm9tvxHZXyWI3GbYCkI4GU7Q_KAvO/view?usp=drivesdk) et le [dataset TEST](https://drive.google.com/file/d/1VouN0h4ofD8y6C9eCK4eCOrRGywCxSrh/view?usp=drivesdk) sont conservés sur Google Drive avec un accès limité.
 
-Les images ne sont pas publiées dans ce dépôt GitHub. Leur partage doit respecter les autorisations des sources originales.
