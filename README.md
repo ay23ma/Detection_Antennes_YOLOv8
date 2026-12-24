@@ -1,87 +1,111 @@
-# Détection et classification automatiques des antennes — YOLOv8 V9
+# Détection et classification des antennes de télécommunications
 
-Mini-projet du module **Vision par Ordinateur** — Sujet 3, par **Aymane ESSAADANI**.
+**Projet de vision par ordinateur — YOLOv8n et YOLOv8s**
 
-## Démarrer en trois étapes (sans Google Drive)
+Aymane ESSAADANI — Master ISERT, FST Mohammedia
 
-1. Ouvrir le [notebook 04 : Démonstration](notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb) dans **Google Colab** (télécharger le fichier `.ipynb` et l'importer si nécessaire).
-2. Cliquer sur **Exécution → Tout exécuter**. Les deux modèles entraînés sont téléchargés automatiquement depuis `models/` sur GitHub.
-3. Sélectionner une ou plusieurs photographies : le notebook affiche les résultats YOLOv8n / YOLOv8s, calcule le comptage par classe et propose de télécharger un ZIP contenant les images annotées et le CSV.
+## Présentation
 
-**Aucune connexion Google Drive, aucun dataset et aucun réentraînement ne sont requis pour cette démonstration.**
+Ce projet consiste à détecter et compter automatiquement trois types d'antennes sur des photographies de sites de télécommunications :
 
-## Organisation du dépôt
+- les panneaux sectoriels ;
+- les paraboles FH ;
+- les antennes omnidirectionnelles (OMNI).
 
-| Élément | Contenu |
+Deux modèles, **YOLOv8n** et **YOLOv8s**, ont été entraînés sur le même dataset afin de comparer leurs résultats.
+
+## Démonstration
+
+Le [notebook de démonstration](notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb) permet de tester les deux modèles dans Google Colab.
+
+1. Télécharger le notebook `.ipynb` et l'ouvrir dans Colab.
+2. Choisir **Exécution → Tout exécuter**.
+3. Importer une ou plusieurs photos d'antennes.
+
+Le notebook affiche les détections des deux modèles, compte les antennes de chaque classe et enregistre les résultats dans un fichier CSV ainsi que des images annotées. Les poids entraînés sont récupérés directement depuis ce dépôt. **Aucun réentraînement ni accès à Google Drive n'est nécessaire pour la démonstration.**
+
+## Dataset et annotation
+
+Les images ont été réunies à partir de photographies prises au téléphone et de photographies recherchées sur Internet. L'annotation a été réalisée **manuellement dans Roboflow** : chaque antenne identifiable a été délimitée par un rectangle (bounding box). Les annotations ont ensuite été exportées au **format YOLO**, sous forme de fichiers `.txt` contenant la classe et les coordonnées normalisées des rectangles.
+
+Les classes utilisées sont :
+
+| ID | Classe |
 |---|---|
-| [`models/`](models/) | `yolov8n_best.pt` et `yolov8s_best.pt`, modèles V9 déjà entraînés |
-| [`notebooks/01_Entrainement_YOLOv8s.ipynb`](notebooks/01_Entrainement_YOLOv8s.ipynb) | Vérifier le checkpoint YOLOv8s, documenter le fine-tuning ; entraînement désactivé |
-| [`notebooks/02_Entrainement_YOLOv8n_V9.ipynb`](notebooks/02_Entrainement_YOLOv8n_V9.ipynb) | Vérifier le checkpoint YOLOv8n, documenter le fine-tuning ; entraînement désactivé |
-| [`notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb`](notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb) | Consulter les métriques et figures ; recalcul sur TEST facultatif |
-| [`notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb`](notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb) | Détecter et compter les antennes sur des images personnelles |
-| [`results/`](results/) | Deux CSV et quatre graphiques finaux publiés |
-| [`src/`](src/) | Scripts Python de démonstration / comptage / entraînement |
-| [`docs/`](docs/) | Sources, annotations et limites du dataset — documentation à compléter |
-| [`examples/`](examples/) | Emplacement prévu pour images publiables sous licence appropriée |
+| 0 | `panneau_sectoriel` |
+| 1 | `parabole_fh` |
+| 2 | `antenne_omnidirectionnelle` |
 
-Les notebooks **01–04** se chargent depuis GitHub sans connexion à Google Drive. Les notebooks **01 et 02** sont des **procédures V9 reconstruites à partir des paramètres connus** : ils ne constituent pas le journal historique intégral des entraînements Kaggle/Colab.
+Le dataset V9 comprend **777 images annotées** :
 
-## Classes et dataset V9 corrigé
-
-- Classe **0** : `panneau_sectoriel`
-- Classe **1** : `parabole_fh`
-- Classe **2** : `antenne_omnidirectionnelle`
-
-| Partition | Images | Panneaux | Paraboles FH | OMNI |
+| Partie | Images | Panneaux | Paraboles FH | OMNI |
 |---|---:|---:|---:|---:|
-| TRAIN | 577 | 2 775 | 1 175 | 620 |
-| VALID | 100 | 385 | 228 | 78 |
-| TEST | 100 | 416 | 212 | 77 |
+| Train | 577 | 2 775 | 1 175 | 620 |
+| Valid | 100 | 385 | 228 | 78 |
+| Test | 100 | 416 | 212 | 77 |
 | **Total** | **777** | **3 576** | **1 615** | **775** |
 
-### Accès au dataset annoté (Google Drive — accès limité)
+**Archives sur Google Drive (accès limité)**
 
-- [**Dataset V9 complet — TRAIN / VALID / TEST (ZIP, ~535 Mo)**](https://drive.google.com/file/d/1A3Grm9tvxHZXyWI3GbYCkI4GU7Q_KAvO/view?usp=drivesdk)
-- [**Partition TEST V9 — 100 images et leurs annotations (ZIP, ~121 Mo)**](https://drive.google.com/file/d/1VouN0h4ofD8y6C9eCK4eCOrRGywCxSrh/view?usp=drivesdk)
+- [Dataset V9 complet — train, valid et test](https://drive.google.com/file/d/1A3Grm9tvxHZXyWI3GbYCkI4GU7Q_KAvO/view?usp=drivesdk)
+- [Dataset TEST V9 — 100 images et leurs annotations](https://drive.google.com/file/d/1VouN0h4ofD8y6C9eCK4eCOrRGywCxSrh/view?usp=drivesdk)
 
-**Accès restreint :** ces liens renvoient à des fichiers privés. L'enseignant doit être autorisé individuellement sur Google Drive pour les ouvrir ; les liens seuls ne donnent pas accès aux données. Les permissions Google Drive n'ont pas été changées. Vérifier les licences et autorisations des images avant tout partage.
+Ces archives ne sont pas incluses dans le dépôt public. Leur consultation nécessite une autorisation Google Drive. Les droits de redistribution des photographies doivent être respectés.
 
-**Pour reproduire les résultats :** télécharger `TEST_V9.zip`, ouvrir le [notebook 03](notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb), activer `RECALCULER_TEST = True`, puis importer l'archive. Pour reproduire un entraînement, utiliser l'archive complète avec le notebook 01 ou 02, activer `CHARGER_DATASET = True` et, seulement si souhaité, `REFAIRE_ENTRAINEMENT = True`.
+La méthode d'annotation et les précautions sur les données sont détaillées dans [la documentation](docs/sources_et_annotation.md).
 
-Le dataset complet et ses annotations **ne sont pas publiés dans ce dépôt**. Pour réentraîner un modèle, il faut fournir l'archive complète ; pour recalculer les métriques de TEST dans le notebook 03, il faut importer le ZIP contenant **`test/images/` et `test/labels/`** (100 images et 100 fichiers d'annotation). Ces données doivent être fournies avec autorisation de redistribution et sources documentées. Le notebook 03 peut **afficher les résultats déjà publiés** même sans dataset.
+## Résultats
 
-## Résultats comparatifs — TEST 100 images, imgsz=640, CPU Colab
+Les deux modèles ont été évalués sur **100 images de test annotées**, avec une taille d'entrée de 640 pixels.
 
 | Indicateur | YOLOv8n | YOLOv8s |
 |---|---:|---:|
-| Précision (%) | 77,69 | 75,95 |
-| Rappel (%) | 59,93 | 64,24 |
-| mAP50 (%) | 64,90 | 66,04 |
-| mAP50-95 (%) | 42,67 | 44,44 |
-| Vitesse CPU historique (ms/image) | 223,05 | 617,40 |
-| Taille poids (Mio) | 6,19 | 21,46 |
+| Précision | 77,69 % | 75,95 % |
+| Rappel | 59,93 % | 64,24 % |
+| mAP50 | 64,90 % | 66,04 % |
+| mAP50-95 | 42,67 % | 44,44 % |
+| Taille des poids | 6,19 Mio | 21,46 Mio |
 
-Les **quatre graphiques** et les **deux CSV détaillés** sont consultables dans [`results/`](results/). Sur une autre session Colab CPU, les vitesses étaient respectivement 122,33 et 337,23 ms/image, tandis que les métriques de détection étaient identiques. Les temps CPU varient donc avec le matériel et les conditions d'exécution.
+YOLOv8s obtient un meilleur rappel et une mAP légèrement plus élevée. YOLOv8n est plus léger et plus rapide à l'inférence. Les antennes OMNI restent les plus difficiles à détecter, avec un rappel proche de 34 %.
 
-**Interprétation :** YOLOv8s obtient un rappel et une mAP légèrement plus élevés, tandis que YOLOv8n est plus léger et plus rapide. Les antennes OMNI sont les plus difficiles à détecter (rappel autour de 34 %).
+Les tableaux et graphiques complets sont disponibles dans le dossier [`results/`](results/).
 
-**Limite méthodologique importante :** malgré une séparation en images TRAIN / VALID / TEST, certaines photographies peuvent provenir des mêmes sites physiques ; les scores de TEST peuvent donc surestimer la généralisation à des pylônes entièrement nouveaux.
+## Contenu du dépôt
 
-## Utilisation locale sur PC
+| Dossier | Contenu |
+|---|---|
+| [`models/`](models/) | Poids finaux des deux modèles (`.pt`) |
+| [`notebooks/`](notebooks/) | Entraînement, comparaison et démonstration |
+| [`results/`](results/) | Résultats CSV et graphiques |
+| [`src/`](src/) | Scripts Python |
+| [`docs/`](docs/) | Méthode d'annotation et provenance des données |
 
-Cloner ou télécharger le dépôt, puis dans son dossier racine :
+Les quatre notebooks sont :
+
+1. [Entraînement YOLOv8s](notebooks/01_Entrainement_YOLOv8s.ipynb)
+2. [Entraînement YOLOv8n](notebooks/02_Entrainement_YOLOv8n_V9.ipynb)
+3. [Comparaison YOLOv8n / YOLOv8s](notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb)
+4. [Démonstration et comptage](notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb)
+
+Les notebooks 01 et 02 présentent les paramètres d'entraînement retrouvés dans les checkpoints. Par défaut, ils vérifient les modèles déjà entraînés, sans lancer de nouveau calcul. La reproduction d'un entraînement nécessite le dataset complet et l'activation explicite de cette option.
+
+Pour **recalculer les métriques**, ouvrir le notebook 03, mettre `RECALCULER_TEST = True` et importer `TEST_V9.zip`. Sans cette archive, le notebook affiche les résultats enregistrés.
+
+## Exécution sur PC
+
+Après avoir téléchargé ou cloné le dépôt :
 
 ```bash
-python -m pip install -r requirements.txt
-python src/demo_compare.py --source "chemin/vers/photo.jpg" --model both
+pip install -r requirements.txt
+python src/demo_compare.py --source "photo.jpg" --model both
 ```
 
-Les fichiers `models/yolov8n_best.pt` et `models/yolov8s_best.pt` sont déjà inclus sur cette branche ; aucune extraction de ZIP Kaggle/Drive n'est nécessaire. Les images annotées et `comptage_antennes.csv` seront enregistrés dans `results/demonstration/`.
+Les images annotées et le fichier `comptage_antennes.csv` sont enregistrés dans `results/demonstration/`.
 
-## Documentation, licences et références
+## Limites
 
-La provenance précise des photos, les modalités d'annotation et les éventuelles images synthétiques doivent encore être détaillées dans [`docs/sources_et_annotation.md`](docs/sources_et_annotation.md). Ne pas publier d'images sans vérifier la licence ou l'autorisation correspondante.
+Le comptage porte sur les antennes **détectées par les modèles**. Des objets peuvent être manqués ou détectés à tort, notamment les petites antennes OMNI. Certaines images peuvent également représenter des sites similaires entre les différentes parties du dataset ; une évaluation sur de nouveaux sites serait utile.
 
-Documentation du framework : https://docs.ultralytics.com/
+**Outils :** Python, Ultralytics YOLOv8, Roboflow et Google Colab.
 
-> Remarque : les images détectées par le programme contiennent des **prédictions**, pas nécessairement toutes les antennes réelles. Les métriques quantitatives requièrent le dataset TEST annoté.
+Documentation YOLO : https://docs.ultralytics.com/
