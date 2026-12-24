@@ -1,10 +1,10 @@
 """Détection et comptage des antennes avec YOLOv8n et YOLOv8s.
 
 Exemples:
-  python src/demo_compare.py --source "photos/test4.jfif"
-  python src/demo_compare.py --source "photos" --model both --conf 0.25
+  python code_source/demo_compare.py --source "photos/test4.jfif"
+  python code_source/demo_compare.py --source "photos" --model both --conf 0.25
 
-Les poids finaux sont dans models/.
+Les poids finaux sont dans modeles/.
 """
 from __future__ import annotations
 
@@ -18,8 +18,8 @@ from ultralytics import YOLO
 
 ROOT = Path(__file__).resolve().parents[1]
 WEIGHTS = {
-    "YOLOv8n": ROOT / "models" / "yolov8n_best.pt",
-    "YOLOv8s": ROOT / "models" / "yolov8s_best.pt",
+    "YOLOv8n": ROOT / "modeles" / "yolov8n_best.pt",
+    "YOLOv8s": ROOT / "modeles" / "yolov8s_best.pt",
 }
 FORMATS = {".jpg", ".jpeg", ".jfif", ".png", ".webp", ".bmp"}
 CLASSES = {0: "panneau_sectoriel", 1: "parabole_fh", 2: "antenne_omnidirectionnelle"}
@@ -65,7 +65,7 @@ def main() -> None:
     parser.add_argument("--conf", type=float, default=0.25)
     parser.add_argument("--imgsz", type=int, default=640)
     parser.add_argument("--device", default="cpu")
-    parser.add_argument("--output", type=Path, default=ROOT / "results" / "demonstration")
+    parser.add_argument("--output", type=Path, default=ROOT / "resultats" / "demonstration")
     args = parser.parse_args()
 
     if not 0 < args.conf <= 1 or args.imgsz <= 0:
@@ -74,7 +74,7 @@ def main() -> None:
     names = ["YOLOv8n", "YOLOv8s"] if args.model == "both" else ["YOLOv8n" if args.model == "n" else "YOLOv8s"]
     for name in names:
         if not WEIGHTS[name].is_file():
-            parser.error(f"Poids manquants: {WEIGHTS[name]}. Voir models/README.md.")
+            parser.error(f"Poids manquants: {WEIGHTS[name]}. Voir modeles/README.md.")
 
     models = {name: YOLO(str(WEIGHTS[name])) for name in names}
     photos = image_files(args.source.expanduser())

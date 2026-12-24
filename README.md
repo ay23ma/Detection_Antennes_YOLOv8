@@ -18,7 +18,7 @@ Deux modèles, **YOLOv8n** et **YOLOv8s**, ont été entraînés sur le même da
 
 Le notebook de démonstration permet de tester les deux modèles directement dans Google Colab, sans téléchargement préalable.
 
-[![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb)
+[![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/carnets/04_Demonstration_Antennes_YOLOv8_V9.ipynb)
 
 1. Cliquer sur **Ouvrir dans Colab** ci-dessus.
 2. Choisir **Exécution → Tout exécuter**.
@@ -54,7 +54,7 @@ Le dataset V9 comprend **777 images annotées** :
 
 Ces archives ne sont pas incluses dans le dépôt public. Leur consultation nécessite une autorisation Google Drive. Les droits de redistribution des photographies doivent être respectés.
 
-La méthode d'annotation et les précautions sur les données sont détaillées dans [la documentation](docs/sources_et_annotation.md).
+La méthode d'annotation et les précautions sur les données sont détaillées dans [la documentation](documentation/sources_et_annotation.md).
 
 ## Résultats
 
@@ -70,26 +70,26 @@ Les deux modèles ont été évalués sur **100 images de test annotées**, avec
 
 YOLOv8s obtient un meilleur rappel et une mAP légèrement plus élevée. YOLOv8n est plus léger et plus rapide à l'inférence. Les antennes OMNI restent les plus difficiles à détecter, avec un rappel proche de 34 %.
 
-Les tableaux, les quatre graphiques actualisés et les **matrices de confusion (brutes et normalisées)** des deux modèles sont disponibles dans le dossier [`results/`](results/). La dernière réévaluation TEST V9 a été effectuée le 24 décembre 2026. Les temps CPU mesurés étaient de **162,98 ms/image pour YOLOv8n** et **428,90 ms/image pour YOLOv8s** ; ils varient selon la machine.
+Les tableaux, les quatre graphiques actualisés et les **matrices de confusion (brutes et normalisées)** des deux modèles sont disponibles dans le dossier [`resultats/`](resultats/). La dernière réévaluation TEST V9 a été effectuée le 24 décembre 2026. Les temps CPU mesurés étaient de **162,98 ms/image pour YOLOv8n** et **428,90 ms/image pour YOLOv8s** ; ils varient selon la machine.
 
 ## Contenu du dépôt
 
 | Dossier | Contenu |
 |---|---|
-| [`models/`](models/) | Poids finaux des deux modèles (`.pt`) |
-| [`notebooks/`](notebooks/) | Entraînement, comparaison et démonstration |
-| [`results/`](results/) | Résultats CSV et graphiques |
-| [`src/`](src/) | Scripts Python |
-| [`docs/`](docs/) | Méthode d'annotation et provenance des données |
+| [`modeles/`](modeles/) | Poids finaux des deux modèles (`.pt`) |
+| [`carnets/`](carnets/) | Entraînement, comparaison et démonstration |
+| [`resultats/`](resultats/) | Résultats CSV et graphiques |
+| [`code_source/`](code_source/) | Scripts Python |
+| [`documentation/`](documentation/) | Méthode d'annotation et provenance des données |
 
 Les quatre notebooks sont :
 
 | Notebook | Ouvrir dans Colab |
 |---|---|
-| [01 — Entraînement YOLOv8s](notebooks/01_Entrainement_YOLOv8s.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/01_Entrainement_YOLOv8s.ipynb) |
-| [02 — Entraînement YOLOv8n](notebooks/02_Entrainement_YOLOv8n_V9.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/02_Entrainement_YOLOv8n_V9.ipynb) |
-| [03 — Comparaison YOLOv8n / YOLOv8s](notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb) |
-| [04 — Démonstration et comptage](notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb) |
+| [01 — Entraînement YOLOv8s](carnets/01_Entrainement_YOLOv8s.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/carnets/01_Entrainement_YOLOv8s.ipynb) |
+| [02 — Entraînement YOLOv8n](carnets/02_Entrainement_YOLOv8n_V9.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/carnets/02_Entrainement_YOLOv8n_V9.ipynb) |
+| [03 — Comparaison YOLOv8n / YOLOv8s](carnets/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/carnets/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb) |
+| [04 — Démonstration et comptage](carnets/04_Demonstration_Antennes_YOLOv8_V9.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/carnets/04_Demonstration_Antennes_YOLOv8_V9.ipynb) |
 
 Les notebooks 01 et 02 présentent les paramètres d'entraînement retrouvés dans les checkpoints. Par défaut, ils vérifient les modèles déjà entraînés, sans lancer de nouveau calcul. La reproduction d'un entraînement nécessite le dataset complet et l'activation explicite de cette option.
 
@@ -101,10 +101,10 @@ Après avoir téléchargé ou cloné le dépôt :
 
 ```bash
 pip install -r requirements.txt
-python src/demo_compare.py --source "photo.jpg" --model both
+python code_source/demo_compare.py --source "photo.jpg" --model both
 ```
 
-Les images annotées et le fichier `comptage_antennes.csv` sont enregistrés dans `results/demonstration/`.
+Les images annotées et le fichier `comptage_antennes.csv` sont enregistrés dans `resultats/demonstration/`.
 
 ## Limites
 
