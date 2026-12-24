@@ -1,10 +1,10 @@
-"""Démonstration de détection, classification et comptage des antennes.
+"""Détection et comptage des antennes avec YOLOv8n et YOLOv8s.
 
 Exemples:
   python src/demo_compare.py --source "photos/test4.jfif"
   python src/demo_compare.py --source "photos" --model both --conf 0.25
 
-Requiert les modèles best.pt dans models/.
+Les poids finaux sont dans models/.
 """
 from __future__ import annotations
 
