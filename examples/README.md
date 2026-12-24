@@ -1,1 +1,5 @@
-Ajouter ici seulement quelques photographies de pylônes dont la publication est autorisée, et éventuellement les images de démonstration annotées (`test4`, `test5`) après vérification des droits.
+# Exemples
+
+Ce dossier est destiné à présenter quelques images et résultats de détection.
+
+Aucune photographie du dataset n'est publiée ici pour le moment. Seules les images pouvant être diffusées avec autorisation seront ajoutées.
