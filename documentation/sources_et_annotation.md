@@ -4,6 +4,18 @@
 
 Les photographies utilisées pour ce projet proviennent de prises de vue au téléphone et d'images recherchées sur Internet, notamment avec Google Images. Les images ont été rassemblées et annotées dans **Roboflow**.
 
+### Sources retrouvées et limites de traçabilité
+
+Google Images a servi à rechercher des photos. Les références ci-dessous distinguent les jeux de données et les images retrouvées dans les lots de collecte. Le renommage des fichiers ne permet pas de rattacher chaque original à une image précise de V9.
+
+| Référence | Élément vérifié | Limite |
+|---|---|---|
+| [Export Roboflow du projet, version 1](https://app.roboflow.com/essaadani-esaad/telecom-attennadetection-lubgs/1) | Le fichier `data.yaml` de l’export initial donne cette adresse. Le fichier `README.roboflow.txt` indique 2 216 images. | Accès potentiellement restreint. Les classes initiales diffèrent de celles de V9. |
+| [Roboflow Universe, telecom attennadetection, version 2](https://universe.roboflow.com/project-umuvo/telecom-attennadetection/dataset/2) | Le projet public porte le même nom et compte également 2 216 images. | Piste de provenance. Ces correspondances ne prouvent pas que tous les fichiers proviennent de cette version. |
+| [Gudella, Transmitter, Depositphotos nº 2909855](https://depositphotos.com/photo/transmitter-2909855.html) | Le nom `depositphotos_2909855-stock-photo-transmitter.jpg` du lot de collecte OMNI contient le même titre et le même identifiant que la fiche de la photo. | Présence dans la collecte confirmée. Inclusion finale dans V9 non établie. |
+
+Deux autres fichiers du lot OMNI portent les références Fotolia **14261044** et **66172415**. Leurs pages originales restent à confirmer. Les images dont les noms sont génériques, comme `images (1).jfif`, ne peuvent pas être attribuées à un auteur sur cette seule base.
+
 ## Annotation manuelle dans Roboflow
 
 Le repérage des antennes a été réalisé manuellement sur les photographies.

@@ -49,6 +49,8 @@ Les lignes correspondent aux prédictions et les colonnes aux annotations réell
 | YOLOv8n | [Voir les effectifs](resultats/confusion_YOLOv8n.svg) | [Voir les proportions](resultats/confusion_YOLOv8n_normalized.svg) | [CSV](resultats/matrice_confusion_YOLOv8n.csv) |
 | YOLOv8s | [Voir les effectifs](resultats/confusion_YOLOv8s.svg) | [Voir les proportions](resultats/confusion_YOLOv8s_normalized.svg) | [CSV](resultats/matrice_confusion_YOLOv8s.csv) |
 
+[Consulter les paramètres d’augmentation et les quatre erreurs analysées](documentation/augmentations_et_erreurs.md)
+
 ## Données et annotation
 
 Les photos prises au téléphone ou trouvées avec Google Images ont été regroupées dans **Roboflow**. Chaque antenne identifiable a été encadrée séparément, même lorsque les rectangles se chevauchent. Les annotations ont ensuite été exportées au format YOLO.
@@ -70,7 +72,7 @@ Le jeu de données V9 contient **777 images**. Chaque partie comprend un dossier
 
 Certaines photos peuvent représenter des sites similaires dans plusieurs parties du jeu de données. Un test sur des sites entièrement nouveaux permettrait de mieux évaluer les performances dans d’autres conditions.
 
-[Consulter la méthode d’annotation](documentation/sources_et_annotation.md)
+[Consulter les sources des images et la méthode d’annotation](documentation/sources_et_annotation.md)
 
 ## Notebooks Google Colab
 
