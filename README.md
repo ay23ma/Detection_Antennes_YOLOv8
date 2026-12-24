@@ -39,6 +39,15 @@ Les notebooks **01–04** se chargent depuis GitHub sans connexion à Google Dri
 | TEST | 100 | 416 | 212 | 77 |
 | **Total** | **777** | **3 576** | **1 615** | **775** |
 
+### Accès au dataset annoté (Google Drive — accès limité)
+
+- [**Dataset V9 complet — TRAIN / VALID / TEST (ZIP, ~535 Mo)**](https://drive.google.com/file/d/1A3Grm9tvxHZXyWI3GbYCkI4GU7Q_KAvO/view?usp=drivesdk)
+- [**Partition TEST V9 — 100 images et leurs annotations (ZIP, ~121 Mo)**](https://drive.google.com/file/d/1VouN0h4ofD8y6C9eCK4eCOrRGywCxSrh/view?usp=drivesdk)
+
+**Accès restreint :** ces liens renvoient à des fichiers privés. L'enseignant doit être autorisé individuellement sur Google Drive pour les ouvrir ; les liens seuls ne donnent pas accès aux données. Les permissions Google Drive n'ont pas été changées. Vérifier les licences et autorisations des images avant tout partage.
+
+**Pour reproduire les résultats :** télécharger `TEST_V9.zip`, ouvrir le [notebook 03](notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb), activer `RECALCULER_TEST = True`, puis importer l'archive. Pour reproduire un entraînement, utiliser l'archive complète avec le notebook 01 ou 02, activer `CHARGER_DATASET = True` et, seulement si souhaité, `REFAIRE_ENTRAINEMENT = True`.
+
 Le dataset complet et ses annotations **ne sont pas publiés dans ce dépôt**. Pour réentraîner un modèle, il faut fournir l'archive complète ; pour recalculer les métriques de TEST dans le notebook 03, il faut importer le ZIP contenant **`test/images/` et `test/labels/`** (100 images et 100 fichiers d'annotation). Ces données doivent être fournies avec autorisation de redistribution et sources documentées. Le notebook 03 peut **afficher les résultats déjà publiés** même sans dataset.
 
 ## Résultats comparatifs — TEST 100 images, imgsz=640, CPU Colab
