@@ -16,7 +16,7 @@ NOMS = {
     2: "antenne_omnidirectionnelle"
 }
 
-# Seuils de confiance provisoires par classe
+# Seuils de confiance utilisés pour le comptage
 SEUILS = {
     0: 0.35,
     1: 0.35,
@@ -25,7 +25,7 @@ SEUILS = {
 
 
 def main():
-    # Arguments du programme
+    # Paramètres d'exécution
     parser = argparse.ArgumentParser(
         description="Détection et comptage des antennes avec YOLOv8"
     )
@@ -63,7 +63,7 @@ def main():
 
     extensions = {".jpg", ".jpeg", ".png"}
 
-    # Récupérer les images
+    # Liste des images à traiter
     if source.is_dir():
         images = sorted(
             fichier
@@ -110,7 +110,7 @@ def main():
             ):
                 compte[classe] += 1
 
-        # Préparer les résultats
+        # Comptage par classe
         ligne = {"image": image.name}
 
         for classe, nom in NOMS.items():
@@ -153,7 +153,7 @@ def main():
         writer.writeheader()
         writer.writerows(resultats)
 
-    # Résumé global
+    # Bilan du comptage
     print("\n=== RÉSULTATS DU COMPTAGE ===")
     print("Images analysées :", len(resultats))
 
