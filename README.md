@@ -70,7 +70,7 @@ Les deux modèles ont été évalués sur **100 images de test annotées**, avec
 
 YOLOv8s obtient un meilleur rappel et une mAP légèrement plus élevée. YOLOv8n est plus léger et plus rapide à l'inférence. Les antennes OMNI restent les plus difficiles à détecter, avec un rappel proche de 34 %.
 
-Les tableaux et graphiques complets sont disponibles dans le dossier [`results/`](results/).
+Les tableaux, les quatre graphiques actualisés et les **matrices de confusion (brutes et normalisées)** des deux modèles sont disponibles dans le dossier [`results/`](results/). La dernière réévaluation TEST V9 a été effectuée le 24 décembre 2026. Les temps CPU mesurés étaient de **162,98 ms/image pour YOLOv8n** et **428,90 ms/image pour YOLOv8s** ; ils varient selon la machine.
 
 ## Contenu du dépôt
 
