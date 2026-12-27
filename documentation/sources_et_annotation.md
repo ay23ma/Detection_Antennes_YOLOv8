@@ -2,25 +2,23 @@
 
 ## Origine des images
 
-Les photographies utilisées pour ce projet proviennent de prises de vue au téléphone et d'images recherchées sur Internet, notamment avec Google Images. Les images ont été rassemblées et annotées dans **Roboflow**.
+J’ai photographié des antennes avec mon téléphone depuis l’espace public. Pour compléter ces photos, j’ai aussi cherché des images sur Internet, notamment avec Google Images. J’ai ensuite regroupé les images dans **Roboflow** pour les annoter.
 
-### Sources retrouvées et limites de traçabilité
+Les fichiers ont été renommés pendant la préparation du jeu de données. Je n’ai donc pas pu retrouver la source de chaque image de la version finale V9.
 
-Google Images a servi à rechercher des photos. Les références ci-dessous distinguent les jeux de données et les images retrouvées dans les lots de collecte. Le renommage des fichiers ne permet pas de rattacher chaque original à une image précise de V9.
+<details>
+<summary>Sources et références retrouvées</summary>
 
-| Référence | Élément vérifié | Limite |
-|---|---|---|
-| [Export Roboflow du projet, version 1](https://app.roboflow.com/essaadani-esaad/telecom-attennadetection-lubgs/1) | Le fichier `data.yaml` de l’export initial donne cette adresse. Le fichier `README.roboflow.txt` indique 2 216 images. | Accès potentiellement restreint. Les classes initiales diffèrent de celles de V9. |
-| [Roboflow Universe, telecom attennadetection, version 2](https://universe.roboflow.com/project-umuvo/telecom-attennadetection/dataset/2) | Le projet public porte le même nom et compte également 2 216 images. | Piste de provenance. Ces correspondances ne prouvent pas que tous les fichiers proviennent de cette version. |
-| [Gudella, Transmitter, Depositphotos nº 2909855](https://depositphotos.com/photo/transmitter-2909855.html) | Le nom `depositphotos_2909855-stock-photo-transmitter.jpg` du lot de collecte OMNI contient le même titre et le même identifiant que la fiche de la photo. | Présence dans la collecte confirmée. Inclusion finale dans V9 non établie. |
+- [Export Roboflow du projet, version 1](https://app.roboflow.com/essaadani-esaad/telecom-attennadetection-lubgs/1) — L’export initial contient 2 216 images et utilise des classes différentes de celles de V9. L’accès peut être limité.
+- [Roboflow Universe, telecom attennadetection, version 2](https://universe.roboflow.com/project-umuvo/telecom-attennadetection/dataset/2) — Ce projet public porte le même nom et compte aussi 2 216 images. Son utilisation dans V9 reste à confirmer.
+- [Gudella, Transmitter, Depositphotos nº 2909855](https://depositphotos.com/photo/transmitter-2909855.html) — Cette photo faisait partie des images collectées pour les OMNI. Sa présence dans V9 reste à confirmer.
+- Deux fichiers portent les références Fotolia **14261044** et **66172415**. Leurs pages d’origine restent à retrouver.
 
-Deux autres fichiers du lot OMNI portent les références Fotolia **14261044** et **66172415**. Leurs pages originales restent à confirmer. Les images dont les noms sont génériques, comme `images (1).jfif`, ne peuvent pas être attribuées à un auteur sur cette seule base.
+</details>
 
 ## Annotation manuelle dans Roboflow
 
-Le repérage des antennes a été réalisé manuellement sur les photographies.
-
-Pour chaque antenne identifiable, un **rectangle de délimitation** (bounding box) a été tracé dans Roboflow. Le rectangle indique la position de l'antenne dans l'image ; il ne signifie pas que la photo a été découpée. Chaque rectangle a reçu l'une des trois classes :
+J’ai tracé un rectangle autour de chaque antenne identifiable, puis j’ai choisi sa classe dans Roboflow. Même si deux antennes sont côte à côte, chacune a son propre rectangle. Les rectangles peuvent donc se chevaucher.
 
 | ID | Classe |
 |---|---|
@@ -28,17 +26,19 @@ Pour chaque antenne identifiable, un **rectangle de délimitation** (bounding bo
 | 1 | `parabole_fh` |
 | 2 | `antenne_omnidirectionnelle` |
 
-Les antennes proches sont annotées séparément, même lorsque les rectangles se chevauchent. Les antennes OMNI fines ou éloignées demandent une attention particulière afin de les distinguer des mâts et des paratonnerres.
+Les antennes omnidirectionnelles (OMNI) demandent plus d’attention. Sur une photo prise de loin, leur tige fine peut ressembler à un mât ou à un paratonnerre.
 
-Après l'annotation, Roboflow a permis d'exporter les données au format **YOLO**. Chaque image possède un fichier `.txt` contenant une ligne pour chaque antenne :
+Après vérification, j’ai exporté les annotations au format **YOLO**. Chaque photo a un fichier `.txt` avec une ligne par antenne.
 
 ```text
 id_classe x_centre y_centre largeur hauteur
 ```
 
-Les quatre coordonnées sont normalisées entre 0 et 1. Ce format permet d'utiliser les images pour l'entraînement, la validation et le test.
+Le premier nombre indique le type d’antenne. Les quatre autres donnent la position du centre du rectangle, sa largeur et sa hauteur. Ces valeurs sont comprises entre 0 et 1. Par exemple, `x_centre = 0.5` signifie que le centre du rectangle est à mi-largeur de la photo.
 
 ## Répartition du dataset V9
+
+La version V9 contient **777 images et 5 966 antennes annotées**.
 
 | Partie | Images | Panneaux | Paraboles FH | OMNI |
 |---|---:|---:|---:|---:|
@@ -47,17 +47,16 @@ Les quatre coordonnées sont normalisées entre 0 et 1. Ce format permet d'utili
 | Test | 100 | 416 | 212 | 77 |
 | **Total** | **777** | **3 576** | **1 615** | **775** |
 
-Chaque partie du dataset contient un dossier `images/` pour les images et un dossier `labels/` pour les annotations.
+Chaque ensemble contient les photos dans `images/` et les annotations dans `labels/`.
 
 ## Évaluation
 
-Les résultats de précision, de rappel et de mAP ont été calculés sur les **100 images annotées du dossier test**.
+Les 577 images d’entraînement servent à apprendre à reconnaître les antennes. Les 100 images de validation permettent de suivre les progrès des modèles pendant l’entraînement.
 
-Les photographies externes utilisées dans le notebook de démonstration servent à observer les prédictions et le comptage. Sans annotations de référence, elles ne permettent pas de calculer les mêmes indicateurs.
+La précision, le rappel et la mAP sont calculés sur les **100 images de test annotées**. Les photos externes du notebook de démonstration servent à visualiser les détections et le comptage. Sans annotations, on ne peut pas mesurer leur exactitude.
 
-La détection des petites antennes OMNI reste difficile, avec un rappel voisin de 34 %. Certaines images peuvent aussi représenter des sites similaires entre plusieurs partitions, ce qui limite la mesure de généralisation à des sites entièrement nouveaux.
+Les deux modèles retrouvent environ une OMNI sur trois. Des sites similaires peuvent aussi apparaître dans plusieurs ensembles. Les résultats pourraient donc être différents sur des sites entièrement nouveaux.
 
 ## Accès aux données
 
 Le [dataset V9 complet](https://drive.google.com/file/d/1A3Grm9tvxHZXyWI3GbYCkI4GU7Q_KAvO/view?usp=drivesdk) et le [dataset TEST](https://drive.google.com/file/d/1VouN0h4ofD8y6C9eCK4eCOrRGywCxSrh/view?usp=drivesdk) sont conservés sur Google Drive avec un accès limité.
-
