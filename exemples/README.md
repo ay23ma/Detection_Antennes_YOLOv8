@@ -1,8 +1,8 @@
 # Images de démonstration
 
-Le dossier [`images/`](images/) contient **10 photographies** (`test1.jpg` à `test10.jpg`) permettant de tester la détection et le comptage des antennes.
+Le dossier [`images/`](images/) propose **10 photos externes** (`test1.jpg` à `test10.jpg`) pour essayer la détection et le comptage des antennes. **Elles ne font pas partie des 100 images annotées du jeu de test V9.**
 
-Les images présentent des panneaux sectoriels, des paraboles FH et des antennes omnidirectionnelles, parfois sur un même pylône.
+Ces exemples sont facultatifs. Vous pouvez aussi importer vos propres photos depuis votre ordinateur.
 
 ## Utilisation
 
@@ -10,9 +10,9 @@ Les images présentent des panneaux sectoriels, des paraboles FH et des antennes
 2. Cliquer sur **Exécution → Tout exécuter**.
 3. À l’étape 3 du notebook, choisir la source des images à tester en saisissant `1` ou `2`.
 
-   - **1 — Images GitHub**  
+   - **1 : Images GitHub**  
      Le notebook affiche la liste numérotée des photos du dossier [`exemples/images`](images/). Saisir les numéros des photos à tester, par exemple `1,3,5`, ou `tous` pour les tester toutes.
-   - **2 — Images depuis le PC**  
+   - **2 : Images depuis le PC**  
      Sélectionner une ou plusieurs photos directement sur l’ordinateur.
 
-Ces images permettent de voir les antennes détectées par le modèle. Comme elles ne sont pas annotées, on ne peut pas les utiliser pour calculer la précision ou la mAP.
+Les 10 photos proposées ne sont pas annotées. La précision, le rappel et la mAP sont calculés sur les 100 images de test V9.
