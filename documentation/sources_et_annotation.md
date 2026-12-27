@@ -4,15 +4,12 @@
 
 J’ai photographié des antennes avec mon téléphone depuis l’espace public. Pour compléter ces photos, j’ai aussi cherché des images sur Internet, notamment avec Google Images. J’ai ensuite regroupé les images dans **Roboflow** pour les annoter.
 
-Les fichiers ont été renommés pendant la préparation du jeu de données. Je n’ai donc pas pu retrouver la source de chaque image de la version finale V9.
-
 <details>
 <summary>Sources et références retrouvées</summary>
 
-- [Export Roboflow du projet, version 1](https://app.roboflow.com/essaadani-esaad/telecom-attennadetection-lubgs/1) — L’export initial contient 2 216 images et utilise des classes différentes de celles de V9. L’accès peut être limité.
-- [Roboflow Universe, telecom attennadetection, version 2](https://universe.roboflow.com/project-umuvo/telecom-attennadetection/dataset/2) — Ce projet public porte le même nom et compte aussi 2 216 images. Son utilisation dans V9 reste à confirmer.
-- [Gudella, Transmitter, Depositphotos nº 2909855](https://depositphotos.com/photo/transmitter-2909855.html) — Cette photo faisait partie des images collectées pour les OMNI. Sa présence dans V9 reste à confirmer.
-- Deux fichiers portent les références Fotolia **14261044** et **66172415**. Leurs pages d’origine restent à retrouver.
+- [Export Roboflow du projet, version 1](https://app.roboflow.com/essaadani-esaad/telecom-attennadetection-lubgs/1) — L’export initial contient 2 216 images et utilise des classes différentes de celles de V9.
+- [Roboflow Universe, telecom attennadetection, version 2](https://universe.roboflow.com/project-umuvo/telecom-attennadetection/dataset/2) — Ce projet public porte le même nom et compte aussi 2 216 images.
+- [Gudella, Transmitter, Depositphotos nº 2909855](https://depositphotos.com/photo/transmitter-2909855.html) — Cette photo faisait partie des images collectées pour les OMNI.
 
 </details>
 
