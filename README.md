@@ -1,6 +1,6 @@
 # Détection et classification des antennes de télécommunications
 
-**Aymane ESSAADANI — Master ISERT, FST Mohammedia**
+**AYMANE_ESSAADANI : Master ISERT, FST Mohammedia**
 
 Ce projet utilise **YOLOv8n et YOLOv8s** pour repérer et compter trois types d’antennes sur des photos de sites de télécommunications. Pour chaque photo, les deux modèles indiquent la position des antennes et le nombre de panneaux sectoriels, de paraboles FH et d’antennes omnidirectionnelles (OMNI).
 
