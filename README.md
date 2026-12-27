@@ -88,10 +88,13 @@ Certaines photos peuvent représenter des sites similaires dans plusieurs partie
 | [02 — Entraînement YOLOv8n](notebooks/02_Entrainement_YOLOv8n_V9.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/02_Entrainement_YOLOv8n_V9.ipynb) |
 | [03 — Comparaison YOLOv8n / YOLOv8s](notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb) |
 | [04 — Démonstration et comptage](notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb) |
+| [05 — Vérification des images de test](notebooks/05_Verification_Independance_Dataset.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/05_Verification_Independance_Dataset.ipynb) |
 
 Les notebooks **01 et 02** vérifient par défaut les modèles déjà entraînés. Pour relancer un entraînement, activer un GPU dans Colab, régler `CHARGER_DATASET = True` et `REFAIRE_ENTRAINEMENT = True`, puis importer l’archive V9 complète à la demande du notebook.
 
 Le notebook **03** affiche les résultats V10 à l’étape 2. Pour les recalculer, laisser `RECALCULER_TEST = True` et sélectionner le ZIP V10 à l’étape 4. Pour consulter uniquement les résultats publiés, choisir `False`.
+
+Le notebook **05** compare les 100 photos de test V10 aux 577 images d’entraînement et aux 100 images de validation V9. À l’étape 2, choisir Google Drive ou importer les deux ZIP depuis le PC. Les photos similaires sont affichées côte à côte pour vérification. Deux fichiers CSV sont exportés sans relancer l’entraînement.
 
 ### Archives Google Drive
 
@@ -127,7 +130,7 @@ Le script enregistre les images annotées, les comparaisons côte à côte et le
 | [`documentation/`](documentation/) | Origine des photos, méthode d’annotation et répartition des données |
 | [`exemples/`](exemples/) | 10 photos pour la démonstration |
 | [`modeles/`](modeles/) | Poids entraînés de YOLOv8n et YOLOv8s au format `.pt` |
-| [`notebooks/`](notebooks/) | Quatre notebooks utilisables dans Google Colab |
+| [`notebooks/`](notebooks/) | Cinq notebooks utilisables dans Google Colab |
 | [`resultats/`](resultats/) | Tableaux CSV, graphiques et matrices de confusion |
 
 [Documentation d’Ultralytics YOLO](https://docs.ultralytics.com/)
