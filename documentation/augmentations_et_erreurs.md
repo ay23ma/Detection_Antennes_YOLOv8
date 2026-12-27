@@ -38,7 +38,7 @@ for taille in ("n", "s"):
 
 </details>
 
-## Quatre exemples d’erreurs sur le jeu de test
+## Quatre exemples d’erreurs sur le jeu de test initial V9
 
 Pour chaque photo, on compare les annotations de V9 aux prédictions de YOLOv8s visibles dans les images `val_batch*_pred.jpg`. Certaines prédictions peuvent être filtrées avant l’affichage.
 
@@ -58,19 +58,15 @@ Les annotations indiquent six panneaux et deux antennes omnidirectionnelles (OMN
 
 Trois panneaux sont annotés en hauteur. Le modèle ajoute deux cadres au pied du mât central. Ils comptent comme des faux positifs dans l’évaluation. Une vérification de la photo permettrait de savoir si les annotations sont complètes.
 
-## Pourquoi les OMNI sont-elles difficiles à reconnaître ?
+## Résultats des OMNI sur le test V10
 
-D’après les [résultats par classe](../resultats/comparaison_par_classe.csv), les deux modèles reconnaissent environ une OMNI sur trois. Le rappel atteint 33,8 % pour YOLOv8n et 33,7 % pour YOLOv8s.
+Les [courbes précision-rappel](../resultats/) donnent une AP50 de 50,7 % pour YOLOv8n et de 49,1 % pour YOLOv8s. Les deux modèles obtiennent une AP50 plus élevée sur les panneaux et les paraboles.
 
-Les matrices de confusion montrent ce que chaque modèle a prédit pour les 77 OMNI du jeu de test.
-
-| Classe prédite pour les 77 OMNI annotées | [YOLOv8n](../resultats/matrice_confusion_YOLOv8n.csv) | [YOLOv8s](../resultats/matrice_confusion_YOLOv8s.csv) |
+| Prédiction pour les 57 OMNI annotées | [YOLOv8n](../resultats/matrice_confusion_YOLOv8n.csv) | [YOLOv8s](../resultats/matrice_confusion_YOLOv8s.csv) |
 |---|---:|---:|
-| OMNI | 34 | 32 |
-| Panneau sectoriel | 30 | 28 |
-| Parabole FH | 4 | 5 |
-| Fond (aucune correspondance) | 9 | 12 |
+| OMNI | 42 | 41 |
+| Panneau sectoriel | 7 | 6 |
+| Parabole FH | 0 | 1 |
+| Fond (aucune correspondance) | 8 | 9 |
 
-Les modèles confondent plus souvent une OMNI avec un panneau qu’ils ne la manquent complètement. De loin, les deux peuvent avoir une silhouette verticale très proche.
-
-Les matrices et le rappel peuvent utiliser des seuils différents. Le rapport 32/77 ne permet donc pas de recalculer le rappel publié de YOLOv8s.
+Les deux modèles confondent parfois une OMNI avec un panneau. Ils manquent aussi certaines antennes fines ou éloignées. Les seuils des matrices et du rappel publié peuvent différer. Les proportions de la diagonale ne donnent donc pas nécessairement le rappel du tableau d’évaluation.

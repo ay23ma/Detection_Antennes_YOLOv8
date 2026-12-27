@@ -11,4 +11,4 @@ Les quatre notebooks du projet peuvent être ouverts directement dans Google Col
 
 Pour tester une photo, ouvrir le **notebook 04**, puis choisir **Exécution → Tout exécuter**. Le notebook charge les modèles enregistrés dans [`modeles/`](../modeles/) et propose d'importer des images.
 
-Les notebooks 01 et 02 vérifient les modèles déjà entraînés. Aucun nouvel entraînement n'est lancé par défaut. Pour recalculer les métriques dans le notebook 03, le fichier TEST V9 annoté est nécessaire.
+Les notebooks 01 et 02 vérifient les modèles déjà entraînés. Aucun nouvel entraînement n'est lancé par défaut. Pour recalculer les métriques dans le notebook 03, télécharger [TEST V10 • 100 images et 923 annotations](https://drive.google.com/file/d/1jpk2tWWqqXlS7-zDG21OBUrEmiVFvS_b/view) avec le compte Google autorisé, puis sélectionner cette archive à l’étape 4. Les résultats V10 sont consultables à l’étape 2 sans importer les données. Le ZIP V9 reste utilisable pour reproduire le test initial.

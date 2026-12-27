@@ -46,14 +46,22 @@ La version V9 contient **777 images et 5 966 antennes annotées**.
 
 Chaque ensemble contient les photos dans `images/` et les annotations dans `labels/`.
 
-## Évaluation
+## Évaluation finale sur V10
+
+Les modèles conservent les poids appris sur V9. Le test V10 réunit 30 images du test V9 et 70 photos issues de [Depositphotos](https://depositphotos.com/). Les noms des nouveaux fichiers contiennent les identifiants des photos. Les annotations ont été revues visuellement. Les deux tests partagent donc des images et les comptages peuvent différer après révision.
+
+| Images | Panneaux | Paraboles FH | OMNI | Total des annotations |
+|---:|---:|---:|---:|---:|
+| 100 | 515 | 351 | 57 | 923 |
 
 Les 577 images d’entraînement servent à apprendre à reconnaître les antennes. Les 100 images de validation permettent de suivre les progrès des modèles pendant l’entraînement.
 
 La précision, le rappel et la mAP sont calculés sur les **100 images de test annotées**. Les photos externes du notebook de démonstration servent à visualiser les détections et le comptage. Sans annotations, on ne peut pas mesurer leur exactitude.
 
-Les deux modèles retrouvent environ une OMNI sur trois. Des sites similaires peuvent aussi apparaître dans plusieurs ensembles. Les résultats pourraient donc être différents sur des sites entièrement nouveaux.
+Les OMNI obtiennent l’AP50 la plus faible des trois classes, avec 50,7 % pour YOLOv8n et 49,1 % pour YOLOv8s. Des sites similaires peuvent aussi apparaître dans plusieurs ensembles. Les résultats pourraient donc être différents sur des sites entièrement nouveaux.
 
 ## Accès aux données
 
-Le [dataset V9 complet](https://drive.google.com/file/d/1A3Grm9tvxHZXyWI3GbYCkI4GU7Q_KAvO/view?usp=drivesdk) et le [dataset TEST](https://drive.google.com/file/d/1VouN0h4ofD8y6C9eCK4eCOrRGywCxSrh/view?usp=drivesdk) sont conservés sur Google Drive avec un accès limité.
+Pour reproduire les résultats publiés, télécharger [TEST V10 • 100 images et 923 annotations](https://drive.google.com/file/d/1jpk2tWWqqXlS7-zDG21OBUrEmiVFvS_b/view) avec le compte autorisé, puis importer ce ZIP à l’étape 4 du notebook 03.
+
+Le [dataset V9 complet](https://drive.google.com/file/d/1A3Grm9tvxHZXyWI3GbYCkI4GU7Q_KAvO/view?usp=drivesdk) et le [test initial V9](https://drive.google.com/file/d/1VouN0h4ofD8y6C9eCK4eCOrRGywCxSrh/view?usp=drivesdk) sont conservés sur Google Drive avec un accès limité.

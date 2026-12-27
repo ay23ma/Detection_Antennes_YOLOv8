@@ -1,25 +1,28 @@
-# Résultats — TEST V9
+# Résultats du test V10
 
-Ces résultats correspondent à la réévaluation du **24 décembre 2026**, réalisée sur 100 images TEST contenant 705 antennes annotées : 416 panneaux, 212 paraboles FH et 77 OMNI.
+Les poids V9 ont été évalués sur **100 images** à 640 pixels sur CPU. Les 923 annotations comprennent 515 panneaux, 351 paraboles FH et 57 OMNI. Les résultats proviennent de `reevaluation_47de60b76035.zip`.
 
-Les valeurs proviennent de l'archive `reevaluation2.zip` (Ultralytics 8.4.248, 640 pixels, CPU). Les fichiers SVG sont des représentations graphiques produites à partir des CSV de cette évaluation.
+## Comparaison des modèles
 
-## Tableaux
-- [Comparaison globale](comparaison_globale.csv)
-- [Comparaison par classe](comparaison_par_classe.csv)
-- [Matrice de confusion YOLOv8n — valeurs](matrice_confusion_YOLOv8n.csv)
-- [Matrice de confusion YOLOv8s — valeurs](matrice_confusion_YOLOv8s.csv)
+- [Mesures globales](comparaison_globale.csv) et [AP50 par classe](comparaison_par_classe.csv)
+- [Courbe précision-rappel YOLOv8n](precision_rappel_YOLOv8n.svg) et [courbe YOLOv8s](precision_rappel_YOLOv8s.svg)
+- [Temps par image](comparaison_vitesse_CPU.svg) et [taille des modèles](comparaison_taille_modeles.svg)
 
-## Graphiques
-- [Comparaison des performances](comparaison_performances.svg)
-- [Rappel par classe](comparaison_rappel_classes.svg)
-- [Vitesse d'inférence CPU](comparaison_vitesse_CPU.svg)
-- [Taille des modèles](comparaison_taille_modeles.svg)
+![Performances V10](comparaison_performances.svg)
+
+![AP50 par classe sur V10](comparaison_ap50_classes.svg)
+
+Les valeurs d’AP50 sont arrondies dans les légendes des courbes. Le ZIP ne contient pas de tableau détaillé de précision, rappel et AP50-95 par classe. Le [notebook 03](../notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb) exporte ces mesures lors du recalcul avec [TEST V10](https://drive.google.com/file/d/1jpk2tWWqqXlS7-zDG21OBUrEmiVFvS_b/view) (accès restreint).
 
 ## Matrices de confusion
-| Modèle | Brute | Normalisée |
-|---|---|---|
-| YOLOv8n | [Voir](confusion_YOLOv8n.svg) | [Voir](confusion_YOLOv8n_normalized.svg) |
-| YOLOv8s | [Voir](confusion_YOLOv8s.svg) | [Voir](confusion_YOLOv8s_normalized.svg) |
 
-Les lignes indiquent la **classe prédite** ; les colonnes indiquent la **classe réelle**. La catégorie « fond » correspond aux non-correspondances. Le seuil interne utilisé pour la matrice de confusion peut différer de celui des mesures globales. Les vitesses CPU dépendent de la machine utilisée.
+| Modèle | Effectifs | Proportions par classe réelle | Données |
+|---|---|---|---|
+| YOLOv8n | [Brute](confusion_YOLOv8n.svg) | [Normalisée](confusion_YOLOv8n_normalized.svg) | [CSV](matrice_confusion_YOLOv8n.csv) |
+| YOLOv8s | [Brute](confusion_YOLOv8s.svg) | [Normalisée](confusion_YOLOv8s_normalized.svg) | [CSV](matrice_confusion_YOLOv8s.csv) |
+
+Chaque colonne représente une classe réelle et chaque ligne une prédiction. La ligne « fond » correspond aux antennes manquées, la colonne « fond » aux détections sans annotation correspondante. Les seuils des matrices peuvent différer de ceux des métriques globales.
+
+## Évaluation initiale
+
+Les [résultats V9](https://github.com/ay23ma/Detection_Antennes_YOLOv8/tree/102bad522af6094c75a2ca6de03a480645b1e71a/resultats) restent disponibles. Les deux tests partagent 30 images. Les modèles sont inchangés et les temps CPU dépendent de la machine.

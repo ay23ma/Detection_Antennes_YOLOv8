@@ -21,22 +21,28 @@ Le notebook récupère les modèles depuis GitHub et affiche leurs prédictions.
 
 Les photos d’exemple servent à comparer les détections et les comptages. Comme elles n’ont pas d’annotations de référence, elles ne servent pas au calcul des performances.
 
-## Résultats sur le jeu de test V9
+## Résultats sur le jeu de test V10
 
-Les deux modèles ont été évalués sur les mêmes **100 images de test**, avec **705 antennes annotées** et une taille d’entrée de 640 pixels.
+Les deux modèles entraînés sur V9 ont été évalués sans réentraînement sur **100 images et 923 antennes annotées**, avec une taille d’entrée de 640 pixels.
 
 | Indicateur | YOLOv8n | YOLOv8s |
 |---|---:|---:|
-| Précision | **77,69 %** | 75,95 % |
-| Rappel | 59,93 % | **64,24 %** |
-| mAP50 | 64,90 % | **66,04 %** |
-| mAP50-95 | 42,67 % | **44,44 %** |
-| Temps d’inférence sur CPU par image | **162,98 ms** | 428,90 ms |
+| Précision | 77,30 % | **77,43 %** |
+| Rappel | **70,43 %** | 70,25 % |
+| mAP50 | 73,05 % | **74,09 %** |
+| mAP50-95 | 46,59 % | **49,10 %** |
+| Temps d’inférence sur CPU par image | **99,86 ms** | 265,53 ms |
 | Taille des poids | **6,19 Mio** | 21,46 Mio |
 
-**YOLOv8s** obtient un rappel supérieur de 4,31 points et une meilleure mAP. **YOLOv8n** est plus léger et plus rapide sur le processeur utilisé pour ce test. Les temps d’inférence varient selon la machine.
+**YOLOv8s** gagne 1,04 point de mAP50 et 2,51 points de mAP50-95. Le rappel est proche de 70 % pour les deux modèles. **YOLOv8n** traite une image environ 2,66 fois plus vite sur le CPU utilisé. Les temps varient selon la machine.
 
-Les antennes OMNI restent les plus difficiles à détecter. Leur rappel atteint **33,8 % pour YOLOv8n** et **33,7 % pour YOLOv8s**. Le comptage automatique peut donc sous-estimer leur nombre, surtout lorsqu’elles sont fines ou éloignées.
+| AP50 par classe | YOLOv8n | YOLOv8s |
+|---|---:|---:|
+| Panneaux sectoriels | 87,1 % | 87,4 % |
+| Paraboles FH | 81,4 % | 85,8 % |
+| Antennes OMNI | 50,7 % | 49,1 % |
+
+Les OMNI restent les plus difficiles à reconnaître. Sur le [test initial V9](https://github.com/ay23ma/Detection_Antennes_YOLOv8/tree/102bad522af6094c75a2ca6de03a480645b1e71a/resultats), la mAP50 était de 64,90 % pour YOLOv8n et de 66,04 % pour YOLOv8s. Les poids sont identiques. Les écarts entre V9 et V10 reflètent un changement du jeu d’évaluation.
 
 [Résultats globaux](resultats/comparaison_globale.csv) · [Résultats par classe](resultats/comparaison_par_classe.csv) · [Tableaux et graphiques](resultats/)
 
@@ -61,14 +67,14 @@ Les photos prises au téléphone ou trouvées avec Google Images ont été regro
 | 1 | `parabole_fh` |
 | 2 | `antenne_omnidirectionnelle` |
 
-Le jeu de données V9 contient **777 images**. Chaque partie comprend un dossier `images/` pour les photos et un dossier `labels/` pour les annotations au format `.txt`.
+L’entraînement et la validation utilisent V9. Le test final V10 reprend 30 photos du test V9 et ajoute 70 photos de Depositphotos. Chaque partie comprend un dossier `images/` pour les photos et un dossier `labels/` pour les annotations au format `.txt`.
 
 | Partie | Images | Panneaux | Paraboles FH | OMNI |
 |---|---:|---:|---:|---:|
-| Entraînement | 577 | 2 775 | 1 175 | 620 |
-| Validation | 100 | 385 | 228 | 78 |
-| Test | 100 | 416 | 212 | 77 |
-| **Total** | **777** | **3 576** | **1 615** | **775** |
+| Entraînement V9 | 577 | 2 775 | 1 175 | 620 |
+| Validation V9 | 100 | 385 | 228 | 78 |
+| Test V10 | 100 | 515 | 351 | 57 |
+| **Total** | **777** | **3 675** | **1 754** | **755** |
 
 Certaines photos peuvent représenter des sites similaires dans plusieurs parties du jeu de données. Un test sur des sites entièrement nouveaux permettrait de mieux évaluer les performances dans d’autres conditions.
 
@@ -85,14 +91,16 @@ Certaines photos peuvent représenter des sites similaires dans plusieurs partie
 
 Les notebooks **01 et 02** vérifient par défaut les modèles déjà entraînés. Pour relancer un entraînement, activer un GPU dans Colab, régler `CHARGER_DATASET = True` et `REFAIRE_ENTRAINEMENT = True`, puis importer l’archive V9 complète à la demande du notebook.
 
-Le notebook **03** affiche directement les tableaux, les graphiques et les matrices de confusion enregistrés sur GitHub. Pour recalculer les indicateurs, régler `RECALCULER_TEST = True` et importer `TEST_V9.zip` avec les dossiers `test/images/` et `test/labels/`.
+Le notebook **03** affiche les résultats V10 à l’étape 2. Pour les recalculer, laisser `RECALCULER_TEST = True` et sélectionner le ZIP V10 à l’étape 4. Pour consulter uniquement les résultats publiés, choisir `False`.
 
 ### Archives Google Drive
 
-L’accès aux deux archives nécessite une autorisation Google Drive.
+**Accès pour l’évaluation** : se connecter au compte Google autorisé, télécharger [TEST V10 • 100 images et 923 annotations](https://drive.google.com/file/d/1jpk2tWWqqXlS7-zDG21OBUrEmiVFvS_b/view) et importer le ZIP sans le décompresser dans le [notebook 03](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb). Les archives restent en accès restreint.
+
+Archives de référence
 
 - [Dataset V9 complet — train, valid et test](https://drive.google.com/file/d/1A3Grm9tvxHZXyWI3GbYCkI4GU7Q_KAvO/view?usp=drivesdk)
-- [Dataset TEST V9 — 100 images et leurs annotations](https://drive.google.com/file/d/1VouN0h4ofD8y6C9eCK4eCOrRGywCxSrh/view?usp=drivesdk)
+- [Test initial V9 — 100 images et leurs annotations](https://drive.google.com/file/d/1VouN0h4ofD8y6C9eCK4eCOrRGywCxSrh/view?usp=drivesdk)
 
 ## Exécution sur PC
 
