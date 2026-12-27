@@ -1,25 +1,30 @@
 # Augmentation des données et analyse des erreurs
 
-## Paramètres des modèles publiés
+## Comment les images varient pendant l’entraînement
 
-Les paramètres ci-dessous proviennent du champ `train_args` des deux fichiers de poids publiés dans [modeles](../modeles/). Les deux entraînements indiquent des images de 640 pixels, des lots de 16 et un maximum de 80 époques. Le fichier `args.yaml` d’un essai YOLOv8n sur CPU avec des lots de 8 correspond à une autre exécution.
+Sur une photo prise de loin, une antenne peut occuper à peine quelques pixels. Pour apprendre à la reconnaître à différentes distances, YOLO agrandit ou réduit les images pendant l’entraînement. Il fait aussi varier la lumière et les couleurs.
 
-| Transformation | Paramètre | YOLOv8n | YOLOv8s |
-|---|---|---:|---:|
-| Teinte | `hsv_h` | 0,015 | 0,015 |
-| Saturation | `hsv_s` | 0,7 | 0,7 |
-| Luminosité | `hsv_v` | 0,4 | 0,4 |
-| Changement d’échelle | `scale` | 0,5 | 0,5 |
-| Translation | `translate` | 0,1 | 0,1 |
-| Retournement horizontal | `fliplr` | 0,5 | 0,5 |
-| Mosaïque | `mosaic` | 1,0 | 1,0 |
-| Désactivation prévue de la mosaïque en fin d’entraînement | `close_mosaic` | 10 époques | 10 époques |
+Les deux modèles utilisent les mêmes réglages.
 
-Les réglages de rotation, cisaillement, perspective, retournement vertical, MixUp, CutMix et Copy-Paste sont à zéro dans les deux modèles.
+| Transformation | Réglage | Effet sur la photo |
+|---|---|---|
+| Teinte et saturation | `hsv_h = 0,015`, `hsv_s = 0,7` | Les couleurs changent légèrement de teinte et deviennent plus ou moins vives. |
+| Luminosité | `hsv_v = 0,4` | La photo devient plus claire ou plus sombre. |
+| Échelle | `scale = 0,5` | Les antennes paraissent plus proches ou plus éloignées. |
+| Translation | `translate = 0,1` | Le pylône se décale dans l’image. |
+| Retournement horizontal | `fliplr = 0,5` | Une fois sur deux en moyenne, la gauche et la droite sont inversées. |
+| Mosaïque | `mosaic = 1,0`, `close_mosaic = 10` | Quatre photos sont réunies en une seule. Cette transformation est désactivée pendant les 10 dernières époques. |
 
-Les variations de luminosité et de couleur exposent le modèle à différents éclairages et à des variations de la couleur du ciel. Le changement d’échelle fait varier la taille apparente des antennes. La mosaïque combine plusieurs scènes et peut rendre les objets plus petits. Ces réglages ne démontrent ni une simulation spécifique du contre-jour, ni un remplacement du ciel. Ils indiquent les transformations configurées, sans préciser lesquelles ont été appliquées à chaque photo.
+Ces variations modifient aussi la couleur du ciel. Elles ne remplacent pas le ciel et ne reproduisent pas spécifiquement un contre-jour.
 
-Pour vérifier les paramètres depuis la racine du dépôt avec les modèles du projet, utiliser le code suivant.
+<details>
+<summary>Vérifier les réglages des deux modèles</summary>
+
+Les réglages sont enregistrés dans le champ `train_args` des [modèles publiés](../modeles/). Les deux entraînements utilisent une taille d’image de 640 pixels, des lots de 16 images et un maximum de 80 époques. Le fichier `args.yaml` qui indique des lots de 8 correspond à un autre essai de YOLOv8n sur CPU.
+
+La rotation, le cisaillement, la perspective, le retournement vertical, MixUp, CutMix et Copy-Paste sont désactivés. Ces réglages ne permettent pas de savoir quelles transformations ont été appliquées à chaque photo.
+
+Pour les consulter, exécute ce code depuis la racine du dépôt.
 
 ```python
 from ultralytics import YOLO
@@ -31,37 +36,33 @@ for taille in ("n", "s"):
     print(taille, {cle: parametres.get(cle) for cle in cles})
 ```
 
-## Erreurs observées sur le jeu de test
+</details>
 
-Les quatre cas ci-dessous comparent les fichiers d’annotation de TEST V9 aux prédictions affichées par YOLOv8s dans les planches `val_batch*_pred.jpg` de la réévaluation. Une détection absente de la planche peut avoir été filtrée avant l’affichage.
+## Quatre exemples d’erreurs sur le jeu de test
 
-### Deux panneaux lointains manqués — `v9c_0771`
+Pour chaque photo, on compare les annotations de V9 aux prédictions de YOLOv8s visibles dans les images `val_batch*_pred.jpg`. Certaines prédictions peuvent être filtrées avant l’affichage.
 
-Les deux panneaux au sommet du pylône ne sont pas repérés. Chacun occupe 0,4 % de la largeur de la photo, soit environ 2,6 pixels pour une largeur de 640 pixels. À cette échelle, les contours sont difficiles à distinguer.
+### Deux panneaux éloignés (`v9c_0771`, lot 0, au centre)
 
-Repère dans les planches des annotations et des prédictions du lot 0 (centre).
+Les deux panneaux au sommet du pylône n’apparaissent pas dans les prédictions. Chacun ne mesure que 0,4 % de la largeur de la photo, soit environ 2,6 pixels sur une image de 640 pixels de large. À cette taille, les contours sont difficiles à distinguer.
 
-### Une parabole sur deux repérée — `v9c_0767`
+### Une seule parabole repérée sur deux (`v9c_0767`, lot 1, en haut au centre)
 
-Deux paraboles sont annotées en haut du pylône. Seule celle du haut apparaît dans les prédictions affichées. La plus basse mesure 0,7 % de la largeur de la photo et se distingue peu de la structure métallique.
+Seule la parabole du haut est repérée. Celle du bas occupe 0,7 % de la largeur de la photo et se confond avec la structure métallique.
 
-Repère dans les planches des annotations et des prédictions du lot 1 (en haut au centre).
+### Deux antennes OMNI parmi les panneaux (`v9c_0698`, lot 0, au milieu à droite)
 
-### Deux OMNI au milieu des panneaux — `v9c_0698`
+Les annotations indiquent six panneaux et deux antennes omnidirectionnelles (OMNI). Le modèle affiche des panneaux, mais aucune OMNI. Les tiges fines sont difficiles à distinguer des supports du pylône.
 
-Les annotations indiquent six panneaux et deux OMNI. Le modèle affiche des panneaux, mais aucune OMNI. Les éléments fins se superposent visuellement aux supports. Une occultation partielle est plausible, sans être démontrée.
+### Deux détections en trop sur un toit (`v9c_0681`, lot 1, en bas à gauche)
 
-Repère dans les planches des annotations et des prédictions du lot 0 (au milieu à droite).
+Trois panneaux sont annotés en hauteur. Le modèle ajoute deux cadres au pied du mât central. Ils comptent comme des faux positifs dans l’évaluation. Une vérification de la photo permettrait de savoir si les annotations sont complètes.
 
-### Des détections en plus sur le toit — `v9c_0681`
+## Pourquoi les OMNI sont-elles difficiles à reconnaître ?
 
-Trois panneaux sont annotés en hauteur. Deux cadres supplémentaires apparaissent au pied du mât central. Ils correspondent à des faux positifs au regard des annotations. Il faut vérifier ces équipements avant de conclure à une erreur du modèle.
+D’après les [résultats par classe](../resultats/comparaison_par_classe.csv), les deux modèles reconnaissent environ une OMNI sur trois. Le rappel atteint 33,8 % pour YOLOv8n et 33,7 % pour YOLOv8s.
 
-Repère dans les planches des annotations et des prédictions du lot 1 (en bas à gauche).
-
-## Pourquoi le rappel des OMNI reste faible
-
-Les [résultats par classe](../resultats/comparaison_par_classe.csv) indiquent un rappel de 33,8 % pour YOLOv8n et de 33,7 % pour YOLOv8s sur les OMNI. Les colonnes OMNI des matrices brutes permettent de distinguer les erreurs de classe des objets sans correspondance.
+Les matrices de confusion montrent ce que chaque modèle a prédit pour les 77 OMNI du jeu de test.
 
 | Classe prédite pour les 77 OMNI annotées | [YOLOv8n](../resultats/matrice_confusion_YOLOv8n.csv) | [YOLOv8s](../resultats/matrice_confusion_YOLOv8s.csv) |
 |---|---:|---:|
@@ -70,6 +71,6 @@ Les [résultats par classe](../resultats/comparaison_par_classe.csv) indiquent u
 | Parabole FH | 4 | 5 |
 | Fond (aucune correspondance) | 9 | 12 |
 
-Pour les deux modèles, la confusion avec les panneaux est plus fréquente que l’absence de correspondance. Les matrices et le tableau de rappel peuvent utiliser des seuils différents. Le rapport 32/77 ne remplace donc pas le rappel publié de YOLOv8s.
+Les modèles confondent plus souvent une OMNI avec un panneau qu’ils ne la manquent complètement. De loin, les deux peuvent avoir une silhouette verticale très proche.
 
-Pour tester l’effet de la distance, on peut comparer les résultats par tranche de taille des rectangles. Pour étudier les occultations, il faut d’abord distinguer les antennes visibles de celles qui sont partiellement cachées, puis comparer le rappel à seuil identique.
+Les matrices et le rappel peuvent utiliser des seuils différents. Le rapport 32/77 ne permet donc pas de recalculer le rappel publié de YOLOv8s.
