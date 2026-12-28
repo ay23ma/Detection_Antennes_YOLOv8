@@ -42,9 +42,9 @@ Les deux modèles entraînés sur V9 ont été évalués sans réentraînement s
 | Paraboles FH | 81,4 % | 85,8 % |
 | Antennes OMNI | 50,7 % | 49,1 % |
 
-Les OMNI restent les plus difficiles à reconnaître. Sur le [test initial V9](https://github.com/ay23ma/Detection_Antennes_YOLOv8/tree/102bad522af6094c75a2ca6de03a480645b1e71a/resultats), la mAP50 était de 64,90 % pour YOLOv8n et de 66,04 % pour YOLOv8s. Les poids sont identiques. Les écarts entre V9 et V10 reflètent un changement du jeu d’évaluation.
+Sur les 57 OMNI annotées, YOLOv8n en reconnaît 30 et YOLOv8s en reconnaît 27. Les OMNI restent la classe la plus difficile pour les deux modèles.
 
-[Résultats globaux](resultats/comparaison_globale.csv) · [Résultats par classe](resultats/comparaison_par_classe.csv) · [Tableaux et graphiques](resultats/)
+[Résultats globaux](resultats/comparaison_globale.csv) · [Résultats par classe](resultats/comparaison_par_classe.csv) · [Résultats V10](resultats/)
 
 ### Matrices de confusion
 
@@ -52,12 +52,9 @@ Les matrices utilisent le même seuil de confiance que la précision et le rappe
 
 Les lignes correspondent aux prédictions et les colonnes aux annotations réelles. La ligne « fond » indique les antennes manquées. La colonne « fond » indique les détections sans antenne correspondante.
 
-| Modèle | Matrice brute | Matrice normalisée | Valeurs |
-|---|---|---|---|
-| YOLOv8n | [Voir les effectifs](resultats/confusion_YOLOv8n.svg) | [Voir les proportions](resultats/confusion_YOLOv8n_normalized.svg) | [CSV](resultats/matrice_confusion_YOLOv8n.csv) |
-| YOLOv8s | [Voir les effectifs](resultats/confusion_YOLOv8s.svg) | [Voir les proportions](resultats/confusion_YOLOv8s_normalized.svg) | [CSV](resultats/matrice_confusion_YOLOv8s.csv) |
+[Effectifs YOLOv8n](resultats/matrice_confusion_YOLOv8n.csv) · [Effectifs YOLOv8s](resultats/matrice_confusion_YOLOv8s.csv)
 
-[Consulter les paramètres d’augmentation et les quatre erreurs analysées](documentation/augmentations_et_erreurs.md)
+[Consulter les paramètres d’augmentation et les erreurs sur V10](documentation/augmentations_et_erreurs.md)
 
 ## Données et annotation
 
@@ -69,7 +66,7 @@ Les photos prises au téléphone ou trouvées avec Google Images ont été regro
 | 1 | `parabole_fh` |
 | 2 | `antenne_omnidirectionnelle` |
 
-L’entraînement et la validation utilisent V9. Le test final V10 reprend 30 photos du test V9 et ajoute 70 photos de Depositphotos. Chaque partie comprend un dossier `images/` pour les photos et un dossier `labels/` pour les annotations au format `.txt`.
+L’entraînement et la validation utilisent V9. L’évaluation porte sur le test V10. Chaque partie comprend un dossier `images/` pour les photos et un dossier `labels/` pour les annotations au format `.txt`.
 
 | Partie | Images | Panneaux | Paraboles FH | OMNI |
 |---|---:|---:|---:|---:|
@@ -77,8 +74,6 @@ L’entraînement et la validation utilisent V9. Le test final V10 reprend 30 ph
 | Validation V9 | 100 | 385 | 228 | 78 |
 | Test V10 | 100 | 515 | 351 | 57 |
 | **Total** | **777** | **3 675** | **1 754** | **755** |
-
-Certaines photos peuvent représenter des sites similaires dans plusieurs parties du jeu de données. Un test sur des sites entièrement nouveaux permettrait de mieux évaluer les performances dans d’autres conditions.
 
 [Consulter les sources des images et la méthode d’annotation](documentation/sources_et_annotation.md)
 
@@ -88,24 +83,21 @@ Certaines photos peuvent représenter des sites similaires dans plusieurs partie
 |---|---|
 | [01 — Entraînement YOLOv8s](notebooks/01_Entrainement_YOLOv8s.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/01_Entrainement_YOLOv8s.ipynb) |
 | [02 — Entraînement YOLOv8n](notebooks/02_Entrainement_YOLOv8n_V9.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/02_Entrainement_YOLOv8n_V9.ipynb) |
-| [03 — Comparaison YOLOv8n / YOLOv8s](notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb) |
+| [03 — Comparaison YOLOv8n / YOLOv8s](notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V10.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V10.ipynb) |
 | [04 — Démonstration et comptage](notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb) |
 | [05 — Vérification des images de test](notebooks/05_Verification_Independance_Dataset.ipynb) | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/05_Verification_Independance_Dataset.ipynb) |
 
 Les notebooks **01 et 02** vérifient par défaut les modèles déjà entraînés. Pour relancer un entraînement, activer un GPU dans Colab, régler `CHARGER_DATASET = True` et `REFAIRE_ENTRAINEMENT = True`, puis importer l’archive V9 complète à la demande du notebook.
 
-Le notebook **03** affiche les résultats V10 à l’étape 2. Pour les recalculer, laisser `RECALCULER_TEST = True` et sélectionner le ZIP V10 à l’étape 4. Pour consulter uniquement les résultats publiés, choisir `False`.
+Le notebook **03** affiche les tableaux et les matrices V10 dans la même cellule, sans relancer le test. Pour refaire l’évaluation, activer `RECALCULER_TEST = True` à l’étape 1 et importer le ZIP V10 à l’étape 4. Chaque modèle traite les images une seule fois.
 
 Le notebook **05** compare les 100 images de test V10 aux images d’entraînement et de validation V9 pour repérer les doublons et les photos très similaires.
 
 ### Archives Google Drive
 
-**Accès pour l’évaluation** : se connecter au compte Google autorisé, télécharger [TEST V10 • 100 images et 923 annotations](https://drive.google.com/file/d/1jpk2tWWqqXlS7-zDG21OBUrEmiVFvS_b/view) et importer le ZIP sans le décompresser dans le [notebook 03](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V9.ipynb). Les archives restent en accès restreint.
+**Accès pour le recalcul facultatif** : se connecter au compte Google autorisé, télécharger [TEST V10 • 100 images et 923 annotations](https://drive.google.com/file/d/1jpk2tWWqqXlS7-zDG21OBUrEmiVFvS_b/view) et importer le ZIP sans le décompresser dans le [notebook 03](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V10.ipynb). Les archives restent en accès restreint.
 
-Archives de référence
-
-- [Dataset V9 complet — train, valid et test](https://drive.google.com/file/d/1A3Grm9tvxHZXyWI3GbYCkI4GU7Q_KAvO/view?usp=drivesdk)
-- [Test initial V9 — 100 images et leurs annotations](https://drive.google.com/file/d/1VouN0h4ofD8y6C9eCK4eCOrRGywCxSrh/view?usp=drivesdk)
+[Données d’entraînement et de validation V9](https://drive.google.com/file/d/1A3Grm9tvxHZXyWI3GbYCkI4GU7Q_KAvO/view?usp=drivesdk)
 
 ## Exécution sur PC
 
@@ -133,6 +125,6 @@ Le script enregistre les images annotées, les comparaisons côte à côte et le
 | [`exemples/`](exemples/) | 10 photos pour la démonstration |
 | [`modeles/`](modeles/) | Poids entraînés de YOLOv8n et YOLOv8s au format `.pt` |
 | [`notebooks/`](notebooks/) | Cinq notebooks utilisables dans Google Colab |
-| [`resultats/`](resultats/) | Tableaux CSV, graphiques et matrices de confusion |
+| [`resultats/`](resultats/) | Tableaux, seuils et matrices du test V10 |
 
 [Documentation d’Ultralytics YOLO](https://docs.ultralytics.com/)

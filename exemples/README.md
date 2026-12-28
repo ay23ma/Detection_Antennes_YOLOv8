@@ -1,6 +1,6 @@
 # Images de démonstration
 
-Le dossier [`images/`](images/) propose **10 photos externes** (`test1.jpg` à `test10.jpg`) pour essayer la détection et le comptage des antennes. **Elles ne font pas partie des 100 images annotées du jeu de test V9 initial.**
+Le dossier [`images/`](images/) propose **10 photos externes** (`test1.jpg` à `test10.jpg`) pour essayer la détection et le comptage des antennes. Les métriques du projet sont calculées sur les 100 images annotées du test V10.
 
 Ces exemples sont facultatifs. Vous pouvez aussi importer vos propres photos depuis votre ordinateur.
 

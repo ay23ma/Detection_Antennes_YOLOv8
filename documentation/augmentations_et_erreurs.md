@@ -38,35 +38,19 @@ for taille in ("n", "s"):
 
 </details>
 
-## Quatre exemples d’erreurs sur le jeu de test initial V9
+## Erreurs observées sur le test V10
 
-Pour chaque photo, on compare les annotations de V9 aux prédictions de YOLOv8s visibles dans les images `val_batch*_pred.jpg`. Certaines prédictions peuvent être filtrées avant l’affichage.
-
-### Deux panneaux éloignés (`v9c_0771`, lot 0, au centre)
-
-Les deux panneaux au sommet du pylône n’apparaissent pas dans les prédictions. Chacun ne mesure que 0,4 % de la largeur de la photo, soit environ 2,6 pixels sur une image de 640 pixels de large. À cette taille, les contours sont difficiles à distinguer.
-
-### Une seule parabole repérée sur deux (`v9c_0767`, lot 1, en haut au centre)
-
-Seule la parabole du haut est repérée. Celle du bas occupe 0,7 % de la largeur de la photo et se confond avec la structure métallique.
-
-### Deux antennes OMNI parmi les panneaux (`v9c_0698`, lot 0, au milieu à droite)
-
-Les annotations indiquent six panneaux et deux antennes omnidirectionnelles (OMNI). Le modèle affiche des panneaux, mais aucune OMNI. Les tiges fines sont difficiles à distinguer des supports du pylône.
-
-### Deux détections en trop sur un toit (`v9c_0681`, lot 1, en bas à gauche)
-
-Trois panneaux sont annotés en hauteur. Le modèle ajoute deux cadres au pied du mât central. Ils comptent comme des faux positifs dans l’évaluation. Une vérification de la photo permettrait de savoir si les annotations sont complètes.
+Les [matrices de confusion](../resultats/Figure11.svg) distinguent les antennes manquées des erreurs de classification. Par exemple, sur 351 paraboles, YOLOv8s en reconnaît 278, en classe une comme panneau et en manque 72. Sur 515 panneaux, il en reconnaît 431, en classe un comme OMNI et en manque 83.
 
 ## Résultats des OMNI sur le test V10
 
-Les [courbes précision-rappel](../resultats/) donnent une AP50 de 50,7 % pour YOLOv8n et de 49,1 % pour YOLOv8s. Les deux modèles obtiennent une AP50 plus élevée sur les panneaux et les paraboles.
-
-| Prédiction pour les 57 OMNI annotées | [YOLOv8n](../resultats/matrice_confusion_YOLOv8n.csv) | [YOLOv8s](../resultats/matrice_confusion_YOLOv8s.csv) |
+| Sur les 57 OMNI annotées | [YOLOv8n](../resultats/matrice_confusion_YOLOv8n.csv) | [YOLOv8s](../resultats/matrice_confusion_YOLOv8s.csv) |
 |---|---:|---:|
-| OMNI | 42 | 41 |
-| Panneau sectoriel | 7 | 6 |
-| Parabole FH | 0 | 1 |
-| Fond (aucune correspondance) | 8 | 9 |
+| OMNI reconnues | 30 | 27 |
+| Confondues avec un panneau | 3 | 2 |
+| Confondues avec une parabole FH | 0 | 0 |
+| Non détectées | 24 | 28 |
 
-Les deux modèles confondent parfois une OMNI avec un panneau. Ils manquent aussi certaines antennes fines ou éloignées. Les seuils des matrices et du rappel publié peuvent différer. Les proportions de la diagonale ne donnent donc pas nécessairement le rappel du tableau d’évaluation.
+Les deux modèles manquent plus souvent les OMNI qu’ils ne les confondent avec une autre antenne. YOLOv8n en reconnaît 52,6 % et YOLOv8s 47,4 %. Ces proportions sont proches des rappels du [tableau par classe](../resultats/comparaison_par_classe.csv). Le rappel est interpolé, tandis que la matrice compte les antennes une par une.
+
+La précision, le rappel et la matrice utilisent le même seuil pour chaque modèle (0,2022 pour YOLOv8n et 0,2322 pour YOLOv8s). L’AP50 prend en compte plusieurs seuils et atteint 50,7 % pour YOLOv8n et 49,1 % pour YOLOv8s.

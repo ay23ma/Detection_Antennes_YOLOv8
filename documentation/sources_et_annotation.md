@@ -7,9 +7,9 @@ J’ai photographié des antennes avec mon téléphone depuis l’espace public.
 <details>
 <summary>Sources et références retrouvées</summary>
 
-- [Export Roboflow du projet, version 1](https://app.roboflow.com/essaadani-esaad/telecom-attennadetection-lubgs/1) — L’export initial contient 2 216 images et utilise des classes différentes de celles de V9.
-- [Roboflow Universe, telecom attennadetection, version 2](https://universe.roboflow.com/project-umuvo/telecom-attennadetection/dataset/2) — Ce projet public porte le même nom et compte aussi 2 216 images.
-- [Gudella, Transmitter, Depositphotos nº 2909855](https://depositphotos.com/photo/transmitter-2909855.html) — Cette photo faisait partie des images collectées pour les OMNI.
+- [Export Roboflow du projet, version 1](https://app.roboflow.com/essaadani-esaad/telecom-attennadetection-lubgs/1) : L’export initial contient 2 216 images et utilise des classes différentes de celles de V9.
+- [Roboflow Universe, telecom attennadetection, version 2](https://universe.roboflow.com/project-umuvo/telecom-attennadetection/dataset/2) : Ce projet public porte le même nom et compte aussi 2 216 images.
+- [Gudella, Transmitter, Depositphotos nº 2909855](https://depositphotos.com/photo/transmitter-2909855.html) : Cette photo faisait partie des images collectées pour les OMNI.
 
 </details>
 
@@ -33,35 +33,27 @@ id_classe x_centre y_centre largeur hauteur
 
 Le premier nombre indique le type d’antenne. Les quatre autres donnent la position du centre du rectangle, sa largeur et sa hauteur. Ces valeurs sont comprises entre 0 et 1. Par exemple, `x_centre = 0.5` signifie que le centre du rectangle est à mi-largeur de la photo.
 
-## Répartition du dataset V9
-
-La version V9 contient **777 images et 5 966 antennes annotées**.
+## Répartition des données
 
 | Partie | Images | Panneaux | Paraboles FH | OMNI |
 |---|---:|---:|---:|---:|
-| Train | 577 | 2 775 | 1 175 | 620 |
-| Valid | 100 | 385 | 228 | 78 |
-| Test | 100 | 416 | 212 | 77 |
-| **Total** | **777** | **3 576** | **1 615** | **775** |
+| Entraînement V9 | 577 | 2 775 | 1 175 | 620 |
+| Validation V9 | 100 | 385 | 228 | 78 |
+| Test V10 | 100 | 515 | 351 | 57 |
+| **Total** | **777** | **3 675** | **1 754** | **755** |
 
-Chaque ensemble contient les photos dans `images/` et les annotations dans `labels/`.
+Les 577 images d’entraînement servent à apprendre à reconnaître les antennes. Les 100 images de validation permettent de suivre les progrès pendant l’entraînement. Chaque ensemble contient les photos dans `images/` et les annotations dans `labels/`.
 
-## Évaluation finale sur V10
+## Évaluation sur le test V10
 
-Les modèles conservent les poids appris sur V9. Le test V10 réunit 30 images du test V9 et 70 photos issues de [Depositphotos](https://depositphotos.com/). Les noms des nouveaux fichiers contiennent les identifiants des photos. Les annotations ont été revues visuellement. Les deux tests partagent donc des images et les comptages peuvent différer après révision.
+Le notebook 03 compare les deux modèles sur **100 images et 923 antennes annotées**. Pour chaque modèle, la précision, le rappel et la matrice utilisent le seuil qui maximise le score F1 moyen lissé. La mAP tient compte de plusieurs seuils de confiance.
 
-| Images | Panneaux | Paraboles FH | OMNI | Total des annotations |
-|---:|---:|---:|---:|---:|
-| 100 | 515 | 351 | 57 | 923 |
+Les OMNI ont l’AP50 la plus faible, avec 50,7 % pour YOLOv8n et 49,1 % pour YOLOv8s. Sur 57 OMNI, les modèles en reconnaissent respectivement 30 et 27. [Voir le détail des erreurs](augmentations_et_erreurs.md#résultats-des-omni-sur-le-test-v10).
 
-Les 577 images d’entraînement servent à apprendre à reconnaître les antennes. Les 100 images de validation permettent de suivre les progrès des modèles pendant l’entraînement.
-
-La précision, le rappel et la mAP sont calculés sur les **100 images de test annotées**. Les photos externes du notebook de démonstration servent à visualiser les détections et le comptage. Sans annotations, on ne peut pas mesurer leur exactitude.
-
-Les OMNI obtiennent l’AP50 la plus faible des trois classes, avec 50,7 % pour YOLOv8n et 49,1 % pour YOLOv8s. Des sites similaires peuvent aussi apparaître dans plusieurs ensembles. Les résultats pourraient donc être différents sur des sites entièrement nouveaux.
+Le notebook 04 illustre la détection et le comptage sur des photos sans annotations de référence. Le notebook 05 compare les images de test aux photos d’entraînement et de validation pour repérer les doublons et les images similaires. Des vues différentes d’un même site peuvent échapper à ce contrôle.
 
 ## Accès aux données
 
-Pour reproduire les résultats publiés, télécharger [TEST V10 • 100 images et 923 annotations](https://drive.google.com/file/d/1jpk2tWWqqXlS7-zDG21OBUrEmiVFvS_b/view) avec le compte autorisé, puis importer ce ZIP à l’étape 4 du notebook 03.
+Le [notebook 03](../notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V10.ipynb) affiche directement les résultats publiés. Pour les recalculer, télécharger [TEST V10](https://drive.google.com/file/d/1jpk2tWWqqXlS7-zDG21OBUrEmiVFvS_b/view) avec le compte autorisé, activer `RECALCULER_TEST` à l’étape 1 et importer le ZIP à l’étape 4.
 
-Le [dataset V9 complet](https://drive.google.com/file/d/1A3Grm9tvxHZXyWI3GbYCkI4GU7Q_KAvO/view?usp=drivesdk) et le [test initial V9](https://drive.google.com/file/d/1VouN0h4ofD8y6C9eCK4eCOrRGywCxSrh/view?usp=drivesdk) sont conservés sur Google Drive avec un accès limité.
+Les [données d’entraînement et de validation](https://drive.google.com/file/d/1A3Grm9tvxHZXyWI3GbYCkI4GU7Q_KAvO/view?usp=drivesdk) servent aux notebooks 01, 02 et 05.
