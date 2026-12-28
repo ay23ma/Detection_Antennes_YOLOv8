@@ -94,7 +94,7 @@ Les notebooks **01 et 02** vérifient par défaut les modèles déjà entraîné
 
 Le notebook **03** affiche les résultats V10 à l’étape 2. Pour les recalculer, laisser `RECALCULER_TEST = True` et sélectionner le ZIP V10 à l’étape 4. Pour consulter uniquement les résultats publiés, choisir `False`.
 
-Le notebook **05** compare les 100 photos de test V10 aux 577 images d’entraînement et aux 100 images de validation V9. À l’étape 2, choisir Google Drive ou importer les deux ZIP depuis le PC. Les photos similaires sont affichées côte à côte pour vérification. Deux fichiers CSV sont exportés sans relancer l’entraînement.
+Le notebook **05** compare les 100 images de test V10 aux images d’entraînement et de validation V9 pour repérer les doublons et les photos très similaires.
 
 ### Archives Google Drive
 
