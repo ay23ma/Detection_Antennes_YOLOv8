@@ -1,6 +1,6 @@
 # Résultats du test V10
 
-Les poids V9 ont été évalués sur **100 images** à 640 pixels sur CPU. Les 923 annotations comprennent 515 panneaux, 351 paraboles FH et 57 OMNI. Les résultats proviennent de `reevaluation_47de60b76035.zip`.
+Les poids V9 ont été évalués sur **100 images** à 640 pixels sur CPU. Les 923 annotations comprennent 515 panneaux, 351 paraboles FH et 57 OMNI. Les tableaux de performances proviennent de `reevaluation_47de60b76035.zip`.
 
 ## Comparaison des modèles
 
@@ -21,7 +21,11 @@ Les valeurs d’AP50 sont arrondies dans les légendes des courbes. Le ZIP ne co
 | YOLOv8n | [Brute](confusion_YOLOv8n.svg) | [Normalisée](confusion_YOLOv8n_normalized.svg) | [CSV](matrice_confusion_YOLOv8n.csv) |
 | YOLOv8s | [Brute](confusion_YOLOv8s.svg) | [Normalisée](confusion_YOLOv8s_normalized.svg) | [CSV](matrice_confusion_YOLOv8s.csv) |
 
-Chaque colonne représente une classe réelle et chaque ligne une prédiction. La ligne « fond » correspond aux antennes manquées, la colonne « fond » aux détections sans annotation correspondante. Les seuils des matrices peuvent différer de ceux des métriques globales.
+Chaque colonne représente une classe réelle et chaque ligne une prédiction. La ligne « fond » correspond aux antennes manquées, la colonne « fond » aux détections sans annotation correspondante. 
+
+Les matrices utilisent le même seuil de confiance que la précision et le rappel de chaque modèle, soit **0,2022 pour YOLOv8n** et **0,2322 pour YOLOv8s** (valeurs arrondies). Le notebook 03 recalcule les [seuils exacts](seuils_F1.csv) sur TEST V10 au maximum de la courbe F1 moyenne lissée, avec Ultralytics 8.4.248. Les matrices utilisent une IoU de 0,50. La diagonale peut différer légèrement du rappel interpolé car elle repose sur des décomptes entiers et tient compte des confusions entre classes.
+
+![Comparaison des matrices normalisées](Figure11.svg)
 
 ## Évaluation initiale
 

@@ -1,5 +1,5 @@
 ,Réel : panneau_sectoriel,Réel : parabole_fh,Réel : antenne_omnidirectionnelle,Réel : fond
-Prédit : panneau_sectoriel,482.0,13.0,7.0,3650.0
-Prédit : parabole_fh,0.0,304.0,0.0,1800.0
-Prédit : antenne_omnidirectionnelle,1.0,0.0,42.0,710.0
-Prédit : fond,32.0,34.0,8.0,0.0
+Prédit : panneau_sectoriel,432,3,3,86
+Prédit : parabole_fh,0,259,0,36
+Prédit : antenne_omnidirectionnelle,1,0,30,18
+Prédit : fond,82,89,24,0

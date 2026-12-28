@@ -48,6 +48,8 @@ Les OMNI restent les plus difficiles à reconnaître. Sur le [test initial V9](h
 
 ### Matrices de confusion
 
+Les matrices utilisent le même seuil de confiance que la précision et le rappel de chaque modèle, soit **0,2022 pour YOLOv8n** et **0,2322 pour YOLOv8s** (valeurs arrondies). [Voir les deux matrices](resultats/Figure11.svg).
+
 Les lignes correspondent aux prédictions et les colonnes aux annotations réelles. La ligne « fond » indique les antennes manquées. La colonne « fond » indique les détections sans antenne correspondante.
 
 | Modèle | Matrice brute | Matrice normalisée | Valeurs |
