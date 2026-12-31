@@ -54,6 +54,6 @@ Le notebook 04 illustre la détection et le comptage sur des photos sans annotat
 
 ## Accès aux données
 
-Le [notebook 03](../notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V10.ipynb) affiche directement les résultats publiés. Pour les recalculer, télécharger [TEST V10](https://drive.google.com/file/d/1jpk2tWWqqXlS7-zDG21OBUrEmiVFvS_b/view) avec le compte autorisé, activer `RECALCULER_TEST` à l’étape 1 et importer le ZIP à l’étape 4.
+Le [notebook 03](../notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V10.ipynb) affiche directement les résultats publiés. Pour les recalculer, télécharger [TEST V10](https://drive.google.com/file/d/1s0wqj6BDekqMTfwB-j2oTqpynBGOpb--/view) avec le compte autorisé, activer `RECALCULER_TEST` à l’étape 1 et importer le ZIP à l’étape 4.
 
-Les [données d’entraînement et de validation](https://drive.google.com/file/d/1A3Grm9tvxHZXyWI3GbYCkI4GU7Q_KAvO/view?usp=drivesdk) servent aux notebooks 01, 02 et 05.
+Les [données d’entraînement et de validation](https://drive.google.com/file/d/10WwKfxgJ3UUg6wiyK3HfmC2g9EnQxbKb/view?usp=drivesdk) servent aux notebooks 01, 02 et 05.

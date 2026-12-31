@@ -95,9 +95,9 @@ Le notebook **05** compare les 100 images de test V10 aux images d’entraîneme
 
 ### Archives Google Drive
 
-**Accès pour le recalcul facultatif** : se connecter au compte Google autorisé, télécharger [TEST V10 • 100 images et 923 annotations](https://drive.google.com/file/d/1jpk2tWWqqXlS7-zDG21OBUrEmiVFvS_b/view) et importer le ZIP sans le décompresser dans le [notebook 03](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V10.ipynb). Les archives restent en accès restreint.
+**Accès pour le recalcul facultatif** : se connecter au compte Google autorisé, télécharger [TEST V10 • 100 images et 923 annotations](https://drive.google.com/file/d/1s0wqj6BDekqMTfwB-j2oTqpynBGOpb--/view) et importer le ZIP sans le décompresser dans le [notebook 03](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/03_Comparaison_YOLOv8n_YOLOv8s_V10.ipynb). Les archives restent en accès restreint.
 
-[Données d’entraînement et de validation V9](https://drive.google.com/file/d/1A3Grm9tvxHZXyWI3GbYCkI4GU7Q_KAvO/view?usp=drivesdk)
+[Données d’entraînement et de validation V9](https://drive.google.com/file/d/10WwKfxgJ3UUg6wiyK3HfmC2g9EnQxbKb/view?usp=drivesdk)
 
 ## Exécution sur PC
 

@@ -12,6 +12,6 @@ Les cinq notebooks du projet peuvent être ouverts directement dans Google Colab
 
 Pour tester une photo, ouvrir le **notebook 04**, puis choisir **Exécution → Tout exécuter**. Le notebook charge les modèles enregistrés dans [`modeles/`](../modeles/) et propose d'importer des images.
 
-Les notebooks 01 et 02 vérifient les modèles déjà entraînés. Aucun nouvel entraînement n'est lancé par défaut. Le notebook **03** affiche ensemble les tableaux et les matrices du test V10 sans relancer l’évaluation. Pour les recalculer en un seul passage par modèle, activer `RECALCULER_TEST = True` à l’étape 1 et importer [TEST V10](https://drive.google.com/file/d/1jpk2tWWqqXlS7-zDG21OBUrEmiVFvS_b/view) à l’étape 4.
+Les notebooks 01 et 02 vérifient les modèles déjà entraînés. Aucun nouvel entraînement n'est lancé par défaut. Le notebook **03** affiche ensemble les tableaux et les matrices du test V10 sans relancer l’évaluation. Pour les recalculer en un seul passage par modèle, activer `RECALCULER_TEST = True` à l’étape 1 et importer [TEST V10](https://drive.google.com/file/d/1s0wqj6BDekqMTfwB-j2oTqpynBGOpb--/view) à l’étape 4.
 
 Le notebook **05** compare les 100 images de test V10 aux images d’entraînement et de validation V9 pour repérer les doublons et les photos très similaires.
