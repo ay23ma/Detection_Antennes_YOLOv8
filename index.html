@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="96x96" href="./antenna.png"><link rel="icon" type="image/svg+xml" href="./antenna.svg"><link rel="apple-touch-icon" href="./antenna.png"><meta name="theme-color" content="#215cea"><meta name="application-name" content="AntennaVision"><meta name="author" content="Aymane ESSAADANI">
+<title>AntennaVision • Analyse d’antennes</title>
+<link rel="stylesheet" href="ui.css"><script defer src="lucide.min.js"></script><script defer src="ort.wasm.min.js"></script><script defer src="infer.js"></script><script defer src="app.js"></script>
+<header><div class="wrap"><div class="brand"><i data-lucide="radio-tower"></i>Antenna<span>Vision</span></div>
+<nav><button id="home" class="active"><i data-lucide="scan-line"></i>Détection</button><button id="stats"><i data-lucide="chart-no-axes-column"></i>Performances</button></nav>
+<a href="https://github.com/ay23ma/Detection_Antennes_YOLOv8" target="_blank" rel="noopener">GitHub <i data-lucide="arrow-up-right"></i></a></div></header>
+<main class="wrap">
+<section id="analysis">
+<div class="top"><div><h1>Détection d’antennes</h1><p>Identifiez et comptez les antennes de télécommunications sur une photo.</p></div>
+<button class="blue" id="import"><i data-lucide="upload"></i>Importer une image</button><input type="file" hidden id="file" accept="image/png,image/jpeg,image/webp"></div>
+<div class="grid">
+<article id="viewer"><div class="tools"><i data-lucide="image"></i><strong id="filename">test9.jpg</strong><div class="switch"><button id="orig">Originale</button><button class="sel" id="ann">Annotée</button></div><button title="Agrandir" aria-label="Agrandir" id="wide"><i data-lucide="maximize"></i></button></div>
+<div id="scene"><canvas id="photo"></canvas><div hidden id="wait" role="status"></div></div>
+<div class="caption"><span id="dimensions"></span><span><i data-lucide="shield-check"></i>Traitement local</span></div></article>
+<article class="panel">
+<h2><i data-lucide="sliders-horizontal"></i>Paramètres</h2>
+<div id="models"><button class="chosen" id="nano">YOLOv8n<small>Rapide</small></button><button id="small">YOLOv8s<small>Plus précis en mAP</small></button></div>
+<label for="threshold">Seuil de confiance <output id="value">25 %</output></label>
+<input type="range" id="threshold" min="1" max="100" value="25">
+<hr>
+<h2>Détections <span id="total"></span></h2>
+<div id="rows"></div>
+<div class="exports"><button id="save"><i data-lucide="download"></i>Image</button><button id="csv"><i data-lucide="file-spreadsheet"></i>CSV</button></div>
+</article></div>
+<div class="examplehead"><h2>Images d’exemple</h2><div><button id="prev" aria-label="Précédente"><i data-lucide="chevron-left"></i></button><button id="next" aria-label="Suivante"><i data-lucide="chevron-right"></i></button></div></div>
+<div id="gallery"></div>
+</section>
+<section id="perf" hidden>
+<div class="top"><div><h1>Performances des modèles</h1><p>Test V10 · 100 images · 923 antennes annotées · Entrée de 640 pixels</p></div></div>
+<article class="report"><h2>Comparaison globale</h2><div id="metrics"></div><p>Sur le processeur du test, YOLOv8n est 2,66 fois plus rapide. YOLOv8s gagne 2,51 points de mAP50-95.</p></article>
+<article class="report"><h2>Résultats par classe</h2><div id="classes"></div></article>
+<article class="report"><h2>Matrices de confusion</h2><img src="Figure11.svg" alt="Matrices de confusion normalisées des modèles Nano et Small"><p>Les colonnes indiquent les classes réelles et les lignes les prédictions. Les seuils de confiance maximisent le score F1 moyen lissé sur le jeu de test. Le réglage de la démo est indépendant.</p><p>Deux photos de test ressemblent fortement à des images d’entraînement, ce qui peut surestimer les performances.</p></article></section>
+<footer>Aymane ESSAADANI · Master ISERT <span>FST Mohammedia</span></footer></main>
+</html>

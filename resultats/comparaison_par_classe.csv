@@ -1,7 +1,0 @@
-Modele,Classe,Precision (%),Rappel (%),AP50 (%),AP50-95 (%)
-YOLOv8n,Panneau,82.59,84.08,87.08,59.58
-YOLOv8n,Parabole FH,87.87,74.07,81.4,58.98
-YOLOv8n,OMNI,61.45,53.15,50.67,21.21
-YOLOv8s,Panneau,85.37,83.88,87.39,60.07
-YOLOv8s,Parabole FH,89.32,79.2,85.82,63.9
-YOLOv8s,OMNI,57.6,47.67,49.05,23.33

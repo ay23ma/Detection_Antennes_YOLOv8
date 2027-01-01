@@ -1,3 +1,0 @@
-Modele,Precision (%),Rappel (%),mAP50 (%),mAP50-95 (%),Vitesse CPU (ms/image),Taille (Mio),Parametres (millions)
-YOLOv8n,77.3,70.43,73.05,46.59,99.86,6.19,3.14
-YOLOv8s,77.43,70.25,74.09,49.1,265.53,21.46,11.14
