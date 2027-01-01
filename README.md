@@ -4,6 +4,12 @@
 
 Ce projet utilise **YOLOv8n et YOLOv8s** pour repérer et compter trois types d’antennes sur des photos de sites de télécommunications. Pour chaque photo, les deux modèles indiquent la position des antennes et le nombre de panneaux sectoriels, de paraboles FH et d’antennes omnidirectionnelles (OMNI).
 
+## Tester les deux modèles en ligne
+
+[Ouvrir AntennaVision](https://ay23ma.github.io/Detection_Antennes_YOLOv8/)
+
+L’interface web permet de tester YOLOv8n et YOLOv8s sur des photos, de visualiser les détections et de compter les antennes par type, directement dans le navigateur, sans installation ni connexion.
+
 ## Tester les deux modèles dans Google Colab
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ay23ma/Detection_Antennes_YOLOv8/blob/main/notebooks/04_Demonstration_Antennes_YOLOv8_V9.ipynb)
